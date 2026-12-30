@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="config.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road Accidents in India — Interactive Grapher (2010–2025)</title>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=" embed";</script>
+<style>
+  html.rd-public [id$="-dl-csv"]{display:none!important}
+  html.embed .owid-topbar{display:none}
+  html.embed body{padding:0;background:#fff}
+  html.embed .owid-card{box-shadow:none;border:0;padding:4px 0 8px}
+  :root{
+    --owid-navy:#002147;
+    --owid-red:#ce261e;
+    --owid-text:#2d2e2d;
+    --owid-muted:#5b5b5b;
+    --owid-border:#e3e3e3;
+    --owid-bg:#f8f9fa;
+    --owid-card:#ffffff;
+    --owid-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --owid-serif:Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 16px 48px;background:var(--owid-bg);color:var(--owid-text);font-family:var(--owid-sans);-webkit-font-smoothing:antialiased}
+  .owid-wrap{max-width:960px;margin:0 auto}
+  .owid-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px}
+  .owid-back{color:var(--owid-navy);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .owid-back:hover{text-decoration:underline}
+  .owid-card{background:var(--owid-card);border:1px solid var(--owid-border);border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.05);padding:20px 24px 16px;position:relative}
+  .owid-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px}
+  .owid-title{font-family:var(--owid-serif);font-size:25px;font-weight:700;line-height:1.2;margin:0 0 6px;color:var(--owid-text)}
+  .owid-title .yr{font-family:var(--owid-sans);font-size:19px;font-weight:700;color:#767676;margin-left:6px}
+  .owid-sub{font-size:14.5px;color:var(--owid-muted);margin:0;line-height:1.35}
+  .owid-badge{background:var(--owid-navy);color:#fff;padding:6px 10px 5px;font-size:11px;font-weight:700;letter-spacing:.03em;line-height:1.15;border-bottom:3px solid var(--owid-red);flex-shrink:0;text-align:right}
+  .owid-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0 12px;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;margin-bottom:12px}
+  .owid-select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid #ccc;border-radius:3px;background:#fff;color:var(--owid-text)}
+  .owid-entities{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1}
+  .owid-ent{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 8px;border-radius:3px;background:#f3f4f6;border:1px solid #dcdcdc;color:var(--owid-text)}
+  .owid-ent i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .owid-ent button{border:0;background:transparent;cursor:pointer;font-size:14px;line-height:1;color:#767676;padding:0 2px}
+  .owid-ent button:hover{color:#000}
+  .owid-stage{min-height:390px;position:relative}
+  .owid-tip{position:absolute;z-index:10;pointer-events:none;background:#fff;border:1px solid #ccc;box-shadow:0 3px 12px rgba(0,0,0,.15);border-radius:3px;padding:7px 10px;font-size:12.5px;color:#333;white-space:nowrap}
+  .owid-tip-h{font-weight:700;margin-bottom:3px;color:var(--owid-navy)}
+  .owid-timeline{display:flex;align-items:center;gap:12px;padding:12px 0 8px;border-top:1px solid #f0f0f0;margin-top:8px}
+  .owid-play{width:30px;height:30px;border-radius:50%;border:1px solid #ccc;background:#fff;color:var(--owid-navy);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+  .owid-play:hover{background:#f3f4f6}
+  .owid-range{flex:1;accent-color:var(--owid-navy);cursor:pointer}
+  .owid-yr-lbl{font-size:13px;font-weight:700;color:var(--owid-navy);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+  .owid-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--owid-border);margin-top:6px}
+  .owid-tabs{display:flex;gap:4px}
+  .owid-tab{font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border:1px solid transparent;border-radius:3px;background:transparent;color:var(--owid-muted);cursor:pointer}
+  .owid-tab.on{background:#ebeef2;color:var(--owid-navy);border-color:#d4d8de}
+  .owid-tab:hover:not(.on){background:#f5f6f8}
+  .owid-actions{display:flex;gap:8px;align-items:center}
+  .owid-btn{font:inherit;font-size:12px;padding:5px 10px;border:1px solid #ccc;border-radius:3px;background:#fff;color:var(--owid-text);cursor:pointer}
+  .owid-btn:hover{background:#f3f4f6}
+  .owid-src{font-size:11.5px;color:#767676;margin-top:8px}
+  .owid-tblwrap{max-height:390px;overflow:auto;border:1px solid #eee}
+  .owid-tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  .owid-tbl th,.owid-tbl td{padding:7px 10px;border-bottom:1px solid #eee;text-align:right}
+  .owid-tbl th:first-child,.owid-tbl td:first-child{text-align:left}
+  .owid-tbl th{background:#fafafa;position:sticky;top:0;cursor:pointer;color:var(--owid-muted);font-weight:600}
+  .owid-tbl tr:hover td{background:#f8f9fb}
+  .owid-legend{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;font-size:11.5px;color:#5b5b5b;flex-wrap:wrap}
+  .owid-sw{width:28px;height:10px;display:inline-block}
+  .owid-maptools{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;z-index:5}
+  .owid-zbtn{width:28px;height:28px;border:1px solid #d4d8de;border-radius:3px;background:#fff;color:var(--owid-navy);font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .owid-zbtn:hover{background:#f3f4f6}
+  .owid-mapgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,1fr);gap:18px;align-items:start}
+  @media(max-width:740px){.owid-mapgrid{grid-template-columns:minmax(0,1fr)}}
+  .owid-mapcol{position:relative;min-width:0}
+  .owid-top10{border:1px solid #ececec;border-radius:4px;background:#fafafa;padding:12px 14px}
+  .owid-top10 h3{margin:0 0 2px;font-size:14px;font-weight:700;color:var(--owid-navy)}
+  .owid-top10-sub{margin:0 0 10px;font-size:11.5px;color:#767676}
+  .owid-trow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:6px 4px;border-bottom:1px solid #ececec;font-size:12.5px;cursor:pointer;border-radius:3px}
+  .owid-trow:last-child{border-bottom:0}
+  .owid-trow:hover{background:#f0f2f5}
+  .owid-trank{font-weight:700;color:#767676;font-variant-numeric:tabular-nums;text-align:right}
+  .owid-tname{font-weight:600;color:var(--owid-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .owid-tbar{grid-column:2/4;height:4px;background:#e8e8e8;border-radius:2px;overflow:hidden}
+  .owid-tbar i{display:block;height:100%;background:#ce261e;border-radius:2px}
+  .owid-tval{font-weight:700;color:var(--owid-text);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .owid-tchg{font-size:11px;font-weight:600;margin-left:4px}
+  .owid-topics{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 8px;align-items:center}
+  .owid-topic{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border:1px solid var(--owid-border);border-radius:4px;background:#fff;color:var(--owid-muted);cursor:pointer}
+  .owid-topic.on{background:var(--owid-navy);color:#fff;border-color:var(--owid-navy)}
+  .owid-topic:hover:not(.on){background:#f0f2f5}
+  .owid-card[hidden]{display:none}
+  .owid-qbox{background:#fff;border:1px solid var(--owid-border);border-left:4px solid var(--owid-red);border-radius:4px;padding:10px 14px;margin-bottom:10px;font-size:13.5px;color:var(--owid-text);line-height:1.4}
+  .owid-qbox b{color:var(--owid-navy);margin-right:6px}
+</style>
+</head>
+<body>
+<div class="owid-wrap">
+  <div class="owid-topbar">
+    <a class="owid-back" href="index.html">← Back to Full Multi-Tab Dashboard</a>
+    <span style="color:#767676">Editorial Grapher View · MoRTH 2010–2025</span>
+  </div>
+
+  <div class="owid-card">
+    <div class="owid-head">
+      <div>
+        <h1 class="owid-title"><span id="g-title">Persons killed in road accidents</span><span class="yr" id="g-yr">2025</span></h1>
+        <p class="owid-sub" id="g-sub">Police-reported annual fatalities by State and Union Territory across India (2010–2025).</p>
+      </div>
+      <div class="owid-badge">MoRTH<br>INDIA DATA</div>
+    </div>
+
+    <div class="owid-controls">
+      <label style="font-size:12px;color:#5b5b5b">Indicator
+        <select class="owid-select" id="g-metric">
+          <option value="killed">Persons killed</option>
+          <option value="accidents">Road accidents</option>
+          <option value="injured">Persons injured</option>
+          <option value="severity">Fatality rate (deaths per 100 crashes)</option>
+          <option value="nh_killed">Deaths on National Highways</option>
+          <option value="sh_killed">Deaths on State Highways</option>
+          <option value="other_killed">Deaths on other roads</option>
+        </select>
+      </label>
+      <div class="owid-entities" id="g-entities"></div>
+      <select class="owid-select" id="g-add" aria-label="Add State or UT">
+        <option value="">+ Add State / UT</option>
+      </select>
+    </div>
+
+    <div class="owid-stage" id="g-stage"></div>
+
+    <div class="owid-timeline">
+      <button class="owid-play" id="g-play" type="button" title="Play years">▶</button>
+      <span style="font-size:12px;color:#767676">2010</span>
+      <input class="owid-range" id="g-slider" type="range" min="2010" max="2025" value="2025" step="1" aria-label="Year">
+      <span style="font-size:12px;color:#767676">2025</span>
+      <span class="owid-yr-lbl" id="g-yr-lbl">2025</span>
+    </div>
+
+    <div class="owid-foot">
+      <div class="owid-tabs" role="tablist">
+        <button class="owid-tab on" data-mode="map" type="button">Map</button>
+        <button class="owid-tab" data-mode="chart" type="button">Chart</button>
+        <button class="owid-tab" data-mode="table" type="button">Table</button>
+      </div>
+      <div class="owid-actions">
+        <button class="owid-btn" id="g-dl-svg" type="button">Download SVG</button>
+        <button class="owid-btn" id="g-dl-csv" type="button">Download CSV</button>
+      </div>
+    </div>
+
+    <p class="owid-src">Data source: Ministry of Road Transport &amp; Highways (Transport Research Wing), <em>Road Accidents in India</em> (2010–2025).</p>
+  </div>
+
+  <!-- Unified Card 2: Deep-Dive Explorer (2019–2025) -->
+  <div class="owid-topics" role="tablist" aria-label="Deep-dive topic">
+    <span style="font-size:12px;font-weight:700;color:#5b5b5b;text-transform:uppercase;letter-spacing:.04em;margin-right:4px">Deep-Dive Topic:</span>
+    <button class="owid-topic on" data-topic="causes-card" type="button">Causes &amp; Violations</button>
+    <button class="owid-topic" data-topic="roadusers-card" type="button">Road-User Fatalities</button>
+    <button class="owid-topic" data-topic="matrix-card" type="button">Who Hit Whom (Matrix)</button>
+    <button class="owid-topic" data-topic="joint-card" type="button">Violations vs. Road Users</button>
+    <button class="owid-topic" data-topic="safety-card" type="button">Helmet &amp; Seat Belt</button>
+    <button class="owid-topic" data-topic="age-card" type="button">Age &amp; Gender</button>
+    <button class="owid-topic" data-topic="timing-card" type="button">Month &amp; Time of Day</button>
+    <button class="owid-topic" data-topic="climate-card" type="button">Weather &amp; Climate</button>
+    <button class="owid-topic" data-topic="cities-card" type="button">50 Million-Plus Cities</button>
+  </div>
+  <div class="owid-qbox" id="deep-question"><b>Key question answered:</b><span id="deep-q-text">Which traffic violations, road features, and conditions cause the most crashes and deaths across India?</span></div>
+
+  <!-- Topic 1: Causes & Conditions (2019–2025) -->
+  <div class="owid-card" id="causes-card">
+    <div class="owid-head">
+      <div>
+        <h2 class="owid-title" style="font-size:23px"><span id="c-title">Road accidents by traffic violation</span><span class="yr" id="c-yr">2025</span></h2>
+        <p class="owid-sub" id="c-sub">Police-reported crashes by contributing factor in All India (2019–2025). Click any bar to spotlight it on the Map or Trend.</p>
+      </div>
+      <div class="owid-badge">MoRTH<br>CAUSES</div>
+    </div>
+
+    <div class="owid-controls">
+      <label style="font-size:12px;color:#5b5b5b">Factor
+        <select class="owid-select" id="c-factor">
+          <option>Traffic violation</option>
+          <option>Type of collision</option>
+          <option>Road feature</option>
+          <option>Road environment</option>
+          <option>Junction type</option>
+          <option>Traffic control</option>
+          <option>Weather</option>
+          <option>Impacting vehicle</option>
+          <option>Age of impacting vehicle</option>
+          <option>Driver licence</option>
+        </select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b">Measure
+        <select class="owid-select" id="c-metric">
+          <option value="accidents">Road accidents</option>
+          <option value="killed">Persons killed</option>
+          <option value="severity">Fatality rate (deaths / 100 crashes)</option>
+        </select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b">Place (for Bars / Trend / Table)
+        <select class="owid-select" id="c-place"></select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b" id="c-cat-wrap">Category (for Map)
+        <select class="owid-select" id="c-cat"></select>
+      </label>
+    </div>
+
+    <div class="owid-stage" id="c-stage"></div>
+
+    <div class="owid-timeline">
+      <button class="owid-play" id="c-play" type="button" title="Play years">▶</button>
+      <span style="font-size:12px;color:#767676">2019</span>
+      <input class="owid-range" id="c-slider" type="range" min="2019" max="2025" value="2025" step="1" aria-label="Cause Year">
+      <span style="font-size:12px;color:#767676">2025</span>
+      <span class="owid-yr-lbl" id="c-yr-lbl">2025</span>
+    </div>
+
+    <div class="owid-foot">
+      <div class="owid-tabs" role="tablist" id="c-tabs">
+        <button class="owid-tab on" data-cmode="bars" type="button">Bars</button>
+        <button class="owid-tab" data-cmode="map" type="button">Map</button>
+        <button class="owid-tab" data-cmode="trend" type="button">Trend</button>
+        <button class="owid-tab" data-cmode="table" type="button">Table</button>
+      </div>
+      <div class="owid-actions">
+        <button class="owid-btn" id="c-dl-svg" type="button">Download SVG</button>
+        <button class="owid-btn" id="c-dl-csv" type="button">Download CSV</button>
+      </div>
+    </div>
+
+    <p class="owid-src">Data source: Ministry of Road Transport &amp; Highways (Transport Research Wing), Master Sheets (2019–2025).</p>
+  </div>
+
+  <!-- Topic 2: Persons Killed by Road-User Type (2019–2025) -->
+  <div class="owid-card" id="roadusers-card" hidden>
+    <div class="owid-head">
+      <div>
+        <h2 class="owid-title" style="font-size:23px"><span id="r-title">Persons killed by road-user type</span><span class="yr" id="r-yr">2025</span></h2>
+        <p class="owid-sub" id="r-sub">Annual road fatalities by vehicle/user category and sex in All India (2019–2025). Click any bar to view it on the Map.</p>
+      </div>
+      <div class="owid-badge">MoRTH<br>ROAD USERS</div>
+    </div>
+
+    <div class="owid-controls">
+      <label style="font-size:12px;color:#5b5b5b">Sex
+        <select class="owid-select" id="r-sex">
+          <option value="total">All (Male + Female)</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b">Place (for Bars / Trend / Table)
+        <select class="owid-select" id="r-place"></select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b" id="r-cat-wrap">Road-user type (for Map)
+        <select class="owid-select" id="r-cat"></select>
+      </label>
+    </div>
+
+    <div class="owid-stage" id="r-stage"></div>
+
+    <div class="owid-timeline">
+      <button class="owid-play" id="r-play" type="button" title="Play years">▶</button>
+      <span style="font-size:12px;color:#767676">2019</span>
+      <input class="owid-range" id="r-slider" type="range" min="2019" max="2025" value="2025" step="1" aria-label="Road-user Year">
+      <span style="font-size:12px;color:#767676">2025</span>
+      <span class="owid-yr-lbl" id="r-yr-lbl">2025</span>
+    </div>
+
+    <div class="owid-foot">
+      <div class="owid-tabs" role="tablist" id="r-tabs">
+        <button class="owid-tab on" data-rmode="bars" type="button">Bars</button>
+        <button class="owid-tab" data-rmode="map" type="button">Map</button>
+        <button class="owid-tab" data-rmode="trend" type="button">Trend</button>
+        <button class="owid-tab" data-rmode="table" type="button">Table</button>
+      </div>
+      <div class="owid-actions">
+        <button class="owid-btn" id="r-dl-svg" type="button">Download SVG</button>
+        <button class="owid-btn" id="r-dl-csv" type="button">Download CSV</button>
+      </div>
+    </div>
+
+    <p class="owid-src">Data source: Ministry of Road Transport &amp; Highways (Transport Research Wing), Annexure 29 Master Sheets (2019–2025).</p>
+  </div>
+
+  <!-- Topic 4: Road-User Type vs Traffic Violation (2019–2025) -->
+  <div class="owid-card" id="joint-card" hidden>
+    <div class="owid-head">
+      <div>
+        <h2 class="owid-title" style="font-size:23px"><span id="j-title">Two Wheelers killed vs. Over-Speeding</span><span class="yr" id="j-yr">2025</span></h2>
+        <p class="owid-sub" id="j-sub">State-by-State comparison of road-user fatalities and traffic-violation crashes (2019–2025). MoRTH reports these two tables separately by State/UT.</p>
+      </div>
+      <div class="owid-badge">MoRTH<br>COMPARISON</div>
+    </div>
+
+    <div class="owid-controls">
+      <label style="font-size:12px;color:#5b5b5b">Traffic violation (X-axis)
+        <select class="owid-select" id="j-viol"></select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b">Road-user type (Y-axis)
+        <select class="owid-select" id="j-ru"></select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b">Highlight State / UT
+        <select class="owid-select" id="j-state"></select>
+      </label>
+    </div>
+
+    <div class="owid-stage" id="j-stage"></div>
+
+    <div class="owid-timeline">
+      <button class="owid-play" id="j-play" type="button" title="Play years">▶</button>
+      <span style="font-size:12px;color:#767676">2019</span>
+      <input class="owid-range" id="j-slider" type="range" min="2019" max="2025" value="2025" step="1" aria-label="Joint Year">
+      <span style="font-size:12px;color:#767676">2025</span>
+      <span class="owid-yr-lbl" id="j-yr-lbl">2025</span>
+    </div>
+
+    <div class="owid-foot">
+      <div class="owid-tabs" role="tablist" id="j-tabs">
+        <button class="owid-tab on" data-jmode="scatter" type="button">Scatter</button>
+        <button class="owid-tab" data-jmode="side" type="button">State Profile</button>
+        <button class="owid-tab" data-jmode="table" type="button">Table</button>
+      </div>
+      <div class="owid-actions">
+        <button class="owid-btn" id="j-dl-svg" type="button">Download SVG</button>
+        <button class="owid-btn" id="j-dl-csv" type="button">Download CSV</button>
+      </div>
+    </div>
+
+    <p class="owid-src">Data source: MoRTH Master Sheets (2019–2025) — Annexure 35 (Traffic Violations) &amp; Annexure 29 (Road-User Fatalities).</p>
+  </div>
+
+  <!-- Topic 3: Victim Road-User x Impacting Vehicle Matrix (2019–2025) -->
+  <div class="owid-card" id="matrix-card" hidden>
+    <div class="owid-head">
+      <div>
+        <h2 class="owid-title" style="font-size:23px"><span id="m-title">Who hit whom: Victim road-user × Impacting vehicle</span><span class="yr" id="m-yr">2025</span></h2>
+        <p class="owid-sub" id="m-sub">Persons killed by victim road-user category (rows) and impacting vehicle (columns) in All India (2019–2025). Click any cell to map that pair.</p>
+      </div>
+      <div class="owid-badge">MoRTH<br>MATRIX</div>
+    </div>
+
+    <div class="owid-controls">
+      <label style="font-size:12px;color:#5b5b5b">Place (for Matrix / Table)
+        <select class="owid-select" id="m-place"></select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b" id="m-pair-wrap">Victim × Impacting (for Map)
+        <select class="owid-select" id="m-vic"></select>
+        <span style="margin:0 4px;color:#767676">hit by</span>
+        <select class="owid-select" id="m-imp"></select>
+      </label>
+    </div>
+
+    <div class="owid-stage" id="m-stage"></div>
+
+    <div class="owid-timeline">
+      <button class="owid-play" id="m-play" type="button" title="Play years">▶</button>
+      <span style="font-size:12px;color:#767676">2019</span>
+      <input class="owid-range" id="m-slider" type="range" min="2019" max="2025" value="2025" step="1" aria-label="Matrix Year">
+      <span style="font-size:12px;color:#767676">2025</span>
+      <span class="owid-yr-lbl" id="m-yr-lbl">2025</span>
+    </div>
+
+    <div class="owid-foot">
+      <div class="owid-tabs" role="tablist" id="m-tabs">
+        <button class="owid-tab on" data-mmode="matrix" type="button">Matrix</button>
+        <button class="owid-tab" data-mmode="map" type="button">Map</button>
+        <button class="owid-tab" data-mmode="table" type="button">Table</button>
+      </div>
+      <div class="owid-actions">
+        <button class="owid-btn" id="m-dl-svg" type="button">Download SVG</button>
+        <button class="owid-btn" id="m-dl-csv" type="button">Download CSV</button>
+      </div>
+    </div>
+
+    <p class="owid-src">Data source: MoRTH Master Sheets (2019–2025), Annexures 29A–29E.</p>
+  </div>
+
+  <!-- Topic 5: Helmet & Seat Belt Non-Wearing (2019–2025) -->
+  <div class="owid-card" id="safety-card" hidden>
+    <div class="owid-head">
+      <div>
+        <h2 class="owid-title" style="font-size:23px"><span id="s-title">Preventable deaths: No helmet &amp; no seat belt</span><span class="yr" id="s-yr">2025</span></h2>
+        <p class="owid-sub" id="s-sub">Persons killed or injured while not wearing a helmet or seat belt (2019–2025).</p>
+      </div>
+      <div class="owid-badge">MoRTH<br>SAFETY GEAR</div>
+    </div>
+    <div class="owid-controls">
+      <label style="font-size:12px;color:#5b5b5b">Safety gear
+        <select class="owid-select" id="s-gear"><option value="No helmet">No helmet</option><option value="No seat belt">No seat belt</option></select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b">Measure
+        <select class="owid-select" id="s-meas"><option value="killed">Persons killed</option><option value="injured">Persons injured</option></select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b">Place (for Bars / Table)
+        <select class="owid-select" id="s-place"></select>
+      </label>
+    </div>
+    <div class="owid-stage" id="s-stage"></div>
+    <div class="owid-timeline">
+      <button class="owid-play" id="s-play" type="button">▶</button><span style="font-size:12px;color:#767676">2019</span>
+      <input class="owid-range" id="s-slider" type="range" min="2019" max="2025" value="2025" step="1"><span style="font-size:12px;color:#767676">2025</span>
+      <span class="owid-yr-lbl" id="s-yr-lbl">2025</span>
+    </div>
+    <div class="owid-foot">
+      <div class="owid-tabs" id="s-tabs"><button class="owid-tab on" data-smode="map" type="button">Map</button><button class="owid-tab" data-smode="bars" type="button">Drivers vs Passengers</button><button class="owid-tab" data-smode="table" type="button">Table</button></div>
+      <div class="owid-actions"><button class="owid-btn" id="s-dl-svg" type="button">Download SVG</button><button class="owid-btn" id="s-dl-csv" type="button">Download CSV</button></div>
+    </div>
+    <p class="owid-src">Data source: MoRTH Master Sheets (2019–2025), Annexures 37 &amp; 38.</p>
+  </div>
+
+  <!-- Topic 6: Age & Gender Risk Profile (2019–2025) -->
+  <div class="owid-card" id="age-card" hidden>
+    <div class="owid-head">
+      <div>
+        <h2 class="owid-title" style="font-size:23px"><span id="a-title">Age and sex of persons killed</span><span class="yr" id="a-yr">2025</span></h2>
+        <p class="owid-sub" id="a-sub">Fatalities by age bracket, sex, and road-user role (2019–2025).</p>
+      </div>
+      <div class="owid-badge">MoRTH<br>AGE &amp; SEX</div>
+    </div>
+    <div class="owid-controls">
+      <label style="font-size:12px;color:#5b5b5b" id="a-role-wrap">Road-user role
+        <select class="owid-select" id="a-role"><option>All road users</option><option>Drivers</option><option>Passengers</option><option>Pedestrians</option></select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b" id="a-place-wrap">Place
+        <select class="owid-select" id="a-place"></select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b;display:none" id="a-age-wrap">Age group (for Map)
+        <select class="owid-select" id="a-age">
+          <option value="__ALL__">All ages (Total)</option>
+          <option>Less than 18 years</option>
+          <option>18-25 Years</option>
+          <option>25-35 Years</option>
+          <option>35-45 Years</option>
+          <option>45-60 Years</option>
+          <option>60 and Above</option>
+        </select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b;display:none" id="a-sex-wrap">Sex (for Map / Matrix)
+        <select class="owid-select" id="a-sex">
+          <option value="__ALL__">All (Male + Female)</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </label>
+    </div>
+    <div class="owid-stage" id="a-stage"></div>
+    <div class="owid-timeline">
+      <button class="owid-play" id="a-play" type="button">▶</button><span style="font-size:12px;color:#767676">2019</span>
+      <input class="owid-range" id="a-slider" type="range" min="2019" max="2025" value="2025" step="1"><span style="font-size:12px;color:#767676">2025</span>
+      <span class="owid-yr-lbl" id="a-yr-lbl">2025</span>
+    </div>
+    <div class="owid-foot">
+      <div class="owid-tabs" id="a-tabs"><button class="owid-tab on" data-amode="bars" type="button">Bars</button><button class="owid-tab" data-amode="matrix" type="button">Matrix (Age × Role)</button><button class="owid-tab" data-amode="map" type="button">Map</button><button class="owid-tab" data-amode="trend" type="button">Trend</button><button class="owid-tab" data-amode="table" type="button">Table</button></div>
+      <div class="owid-actions"><button class="owid-btn" id="a-dl-svg" type="button">Download SVG</button><button class="owid-btn" id="a-dl-csv" type="button">Download CSV</button></div>
+    </div>
+    <p class="owid-src">Data source: MoRTH Master Sheets (2019–2025), Annexures 30–33.</p>
+  </div>
+
+  <!-- Topic 7: Peak Times - Month & Time of Day (2019–2025) -->
+  <div class="owid-card" id="timing-card" hidden>
+    <div class="owid-head">
+      <div>
+        <h2 class="owid-title" style="font-size:23px"><span id="t-title">When crashes happen: Month &amp; time of day</span><span class="yr" id="t-yr">2025</span></h2>
+        <p class="owid-sub" id="t-sub">Monthly seasonality and 3-hour crash windows (2019–2025).</p>
+      </div>
+      <div class="owid-badge">MoRTH<br>TIMING</div>
+    </div>
+    <div class="owid-controls">
+      <label style="font-size:12px;color:#5b5b5b" id="t-place-wrap">Place
+        <select class="owid-select" id="t-place"></select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b;display:none" id="t-win-wrap">Month / Time window (for Map)
+        <select class="owid-select" id="t-win"></select>
+      </label>
+    </div>
+    <div class="owid-stage" id="t-stage"></div>
+    <div class="owid-timeline" id="t-mon-bar" style="display:none;border-top:0;padding-top:4px">
+      <button class="owid-play" id="t-mplay" type="button" title="Play months or time windows">▶</button>
+      <span style="font-size:12px;color:#767676" id="t-mmin">Jan</span>
+      <input class="owid-range" id="t-mslider" type="range" min="0" max="11" value="4" step="1" aria-label="Month or time window">
+      <span style="font-size:12px;color:#767676" id="t-mmax">Dec</span>
+      <span class="owid-yr-lbl" id="t-mon-lbl" style="min-width:118px">May</span>
+    </div>
+    <div class="owid-timeline">
+      <button class="owid-play" id="t-play" type="button">▶</button><span style="font-size:12px;color:#767676">2019</span>
+      <input class="owid-range" id="t-slider" type="range" min="2019" max="2025" value="2025" step="1"><span style="font-size:12px;color:#767676">2025</span>
+      <span class="owid-yr-lbl" id="t-yr-lbl">2025</span>
+    </div>
+    <div class="owid-foot">
+      <div class="owid-tabs" id="t-tabs"><button class="owid-tab on" data-tmode="month" type="button">By Month</button><button class="owid-tab" data-tmode="tod" type="button">By 3-Hour Window</button><button class="owid-tab" data-tmode="map" type="button">Map</button><button class="owid-tab" data-tmode="table" type="button">Table</button></div>
+      <div class="owid-actions"><button class="owid-btn" id="t-dl-svg" type="button">Download SVG</button><button class="owid-btn" id="t-dl-csv" type="button">Download CSV</button></div>
+    </div>
+    <p class="owid-src">Data source: MoRTH Master Sheets (2019–2025), Annexures 41 &amp; 42.</p>
+  </div>
+
+  <!-- Topic 8: Weather & Climate (2019–2025) -->
+  <div class="owid-card" id="climate-card" hidden>
+    <div class="owid-head">
+      <div>
+        <h2 class="owid-title" style="font-size:23px"><span id="w-title">Weather &amp; climate impact on road crashes</span><span class="yr" id="w-yr">2025</span></h2>
+        <p class="owid-sub" id="w-sub">Crashes and deaths by weather condition across India (2019–2025).</p>
+      </div>
+      <div class="owid-badge">MoRTH<br>CLIMATE</div>
+    </div>
+    <div class="owid-controls">
+      <label style="font-size:12px;color:#5b5b5b">Weather condition (for Map)
+        <select class="owid-select" id="w-cond">
+          <option value="__ADVERSE__">Adverse weather (Rain + Fog + Hail)</option>
+          <option value="Foggy &amp; Misty">Foggy &amp; Misty</option>
+          <option value="Rainy">Rainy</option>
+          <option value="Hail/Sleet">Hail/Sleet</option>
+          <option value="Sunny/Clear">Sunny/Clear</option>
+          <option value="Others">Others</option>
+        </select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b">Measure
+        <select class="owid-select" id="w-meas">
+          <option value="accidents">Road accidents</option>
+          <option value="killed">Persons killed</option>
+          <option value="severity">Fatality rate (deaths / 100 crashes)</option>
+        </select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b" id="w-place-wrap">Place (for Bars / Trend / Table)
+        <select class="owid-select" id="w-place"></select>
+      </label>
+    </div>
+    <div class="owid-stage" id="w-stage"></div>
+    <div class="owid-timeline">
+      <button class="owid-play" id="w-play" type="button">▶</button><span style="font-size:12px;color:#767676">2019</span>
+      <input class="owid-range" id="w-slider" type="range" min="2019" max="2025" value="2025" step="1"><span style="font-size:12px;color:#767676">2025</span>
+      <span class="owid-yr-lbl" id="w-yr-lbl">2025</span>
+    </div>
+    <div class="owid-foot">
+      <div class="owid-tabs" id="w-tabs"><button class="owid-tab on" data-wmode="map" type="button">Map</button><button class="owid-tab" data-wmode="bars" type="button">Bars</button><button class="owid-tab" data-wmode="trend" type="button">Trend</button><button class="owid-tab" data-wmode="table" type="button">Table</button></div>
+      <div class="owid-actions"><button class="owid-btn" id="w-dl-svg" type="button">Download SVG</button><button class="owid-btn" id="w-dl-csv" type="button">Download CSV</button></div>
+    </div>
+    <p class="owid-src">Data source: MoRTH Master Sheets (2019–2025), Annexure 25.</p>
+  </div>
+
+  <!-- Topic 10: 50 Million-Plus Cities (2019–2025) -->
+  <div class="owid-card" id="cities-card" hidden>
+    <div class="owid-head">
+      <div>
+        <h2 class="owid-title" style="font-size:23px"><span id="ci-title">50 Million-Plus Cities: Road safety</span><span class="yr" id="ci-yr">2025</span></h2>
+        <p class="owid-sub" id="ci-sub">Comparing India's largest cities by crashes, deaths, and fatality rate (2019–2025).</p>
+      </div>
+      <div class="owid-badge">MoRTH<br>CITIES</div>
+    </div>
+    <div class="owid-controls">
+      <label style="font-size:12px;color:#5b5b5b">Measure
+        <select class="owid-select" id="ci-metric">
+          <option value="killed">Persons killed</option>
+          <option value="accidents">Road accidents</option>
+          <option value="injured">Persons injured</option>
+          <option value="severity">Fatality rate (deaths / 100 crashes)</option>
+        </select>
+      </label>
+      <label style="font-size:12px;color:#5b5b5b">City (for Trend)
+        <select class="owid-select" id="ci-city"></select>
+      </label>
+    </div>
+    <div class="owid-stage" id="ci-stage"></div>
+    <div class="owid-timeline">
+      <button class="owid-play" id="ci-play" type="button">▶</button><span style="font-size:12px;color:#767676">2019</span>
+      <input class="owid-range" id="ci-slider" type="range" min="2019" max="2025" value="2025" step="1"><span style="font-size:12px;color:#767676">2025</span>
+      <span class="owid-yr-lbl" id="ci-yr-lbl">2025</span>
+    </div>
+    <div class="owid-foot">
+      <div class="owid-tabs" id="ci-tabs"><button class="owid-tab on" data-cimode="bars" type="button">Top 20 Cities</button><button class="owid-tab" data-cimode="trend" type="button">City Trend</button><button class="owid-tab" data-cimode="table" type="button">All 50 Cities</button></div>
+      <div class="owid-actions"><button class="owid-btn" id="ci-dl-svg" type="button">Download SVG</button><button class="owid-btn" id="ci-dl-csv" type="button">Download CSV</button></div>
+    </div>
+    <p class="owid-src">Data source: MoRTH Master Sheets (2019–2025), City-wise Annexures.</p>
+  </div>
+</div>
+
+<script src="d3.min.js"></script>
+<script src="indiamap.js"></script>
+<script>
+(function(){
+  const PAL = ['#002147','#ce261e','#01665e','#8c510a','#6e4499','#2b6cb0','#b59a2e','#4c6a92'];
+  const MAP_COLORS = ['#fff5f0','#fee0d2','#fcbba1','#fc9272','#ef3b2c','#99000d'];
+  const FIXED_BINS = {
+    killed: [500, 2000, 5000, 10000, 15000],
+    accidents: [1000, 5000, 15000, 30000, 50000],
+    injured: [1000, 5000, 15000, 30000, 50000],
+    severity: [20, 30, 40, 50, 65],
+    nh_killed: [250, 1000, 2500, 4000, 6000],
+    sh_killed: [200, 750, 1500, 3000, 4500],
+    other_killed: [250, 1000, 2500, 4000, 6000]
+  };
+  const METRICS = {
+    killed: {title:'Persons killed in road accidents', sub:'Police-reported annual fatalities by State and Union Territory across India (2010–2025).', fmt:v=>d3.format(',.0f')(v)},
+    accidents: {title:'Total police-reported road accidents', sub:'Annual road crashes recorded by police across Indian States and UTs (2010–2025).', fmt:v=>d3.format(',.0f')(v)},
+    injured: {title:'Persons injured in road accidents', sub:'Annual road crash injuries recorded by police across Indian States and UTs (2010–2025).', fmt:v=>d3.format(',.0f')(v)},
+    severity: {title:'Road crash fatality rate', sub:'Deaths per 100 road accidents — higher values indicate deadlier crashes (2010–2025).', fmt:v=>v.toFixed(1)},
+    nh_killed: {title:'Persons killed on National Highways', sub:'Annual fatalities occurring on National Highways by State and UT (2010–2025).', fmt:v=>d3.format(',.0f')(v)},
+    sh_killed: {title:'Persons killed on State Highways', sub:'Annual fatalities occurring on State Highways by State and UT (2010–2025).', fmt:v=>d3.format(',.0f')(v)},
+    other_killed: {title:'Persons killed on other roads', sub:'Annual fatalities on urban, district, and rural roads outside NH/SH (2010–2025).', fmt:v=>d3.format(',.0f')(v)}
+  };
+
+  const qp = new URLSearchParams(location.search);
+  let ROWS = [];
+  let mode = ['map','chart','table'].includes(qp.get('tab')) ? qp.get('tab') : 'map';
+  let metric = qp.get('metric') && METRICS[qp.get('metric')] ? qp.get('metric') : 'killed';
+  let year = qp.get('time') ? Math.max(2010, Math.min(2025, +qp.get('time')||2025)) : 2025;
+  let selected = ['Uttar Pradesh','Tamil Nadu','Maharashtra','Madhya Pradesh','Karnataka'];
+  let playTimer = null;
+  let sortCol = 'val', sortDir = -1;
+
+  function syncURL(){
+    try{
+      const u = new URL(location.href);
+      u.searchParams.set('time', year);
+      u.searchParams.set('tab', mode);
+      u.searchParams.set('metric', metric);
+      history.replaceState(null, '', u);
+    }catch(e){}
+  }
+
+  const stage = document.getElementById('g-stage');
+  const slider = document.getElementById('g-slider');
+  const yrLbl = document.getElementById('g-yr-lbl');
+
+  function fmtShort(v){
+    if(v>=1e5) return (v/1e5).toFixed(1).replace(/\.0$/,'')+'L';
+    if(v>=1e3) return (v/1e3).toFixed(1).replace(/\.0$/,'')+'k';
+    return String(Math.round(v));
+  }
+
+  function mkTip(){
+    const t = document.createElement('div');
+    t.className = 'owid-tip'; t.hidden = true;
+    stage.appendChild(t);
+    return {
+      show(lines,x,y){
+        t.replaceChildren(...lines.map((l,i)=>{const d=document.createElement('div');if(i===0)d.className='owid-tip-h';d.textContent=l;return d;}));
+        t.hidden=false;
+        const w=stage.clientWidth, tw=t.offsetWidth;
+        t.style.left = Math.max(4, Math.min(w-tw-4, x+14))+'px';
+        t.style.top = Math.max(4, y-16)+'px';
+      },
+      hide(){ t.hidden=true; }
+    };
+  }
+
+  function renderHeader(){
+    const m = METRICS[metric];
+    document.getElementById('g-title').textContent = m.title;
+    document.getElementById('g-yr').textContent = year;
+    document.getElementById('g-sub').textContent = m.sub;
+    yrLbl.textContent = year;
+    slider.value = year;
+  }
+
+  function renderEntities(){
+    const box = document.getElementById('g-entities');
+    box.style.display = mode==='chart' ? 'flex' : 'none';
+    document.getElementById('g-add').style.display = mode==='chart' ? 'inline-block' : 'none';
+    box.replaceChildren(...selected.map((name,i)=>{
+      const s = document.createElement('span');
+      s.className = 'owid-ent';
+      const sw = document.createElement('i'); sw.style.background = PAL[i%PAL.length];
+      s.appendChild(sw);
+      s.appendChild(document.createTextNode(name));
+      if(selected.length>1){
+        const b = document.createElement('button');
+        b.type='button'; b.textContent='×'; b.title='Remove '+name;
+        b.onclick=()=>{ selected = selected.filter(x=>x!==name); renderAll(); };
+        s.appendChild(b);
+      }
+      return s;
+    }));
+  }
+
+  function renderChart(){
+    stage.replaceChildren();
+    const W = Math.max(320, stage.clientWidth||880), H = 380;
+    const m = {l:54, r:145, t:18, b:28};
+    const years = d3.range(2010, 2026);
+    const series = selected.map((name,i)=>{
+      const byYr = new Map(ROWS.filter(r=>r.place===name).map(r=>[+r.year, +r[metric]]));
+      return { name, color: PAL[i%PAL.length], pts: years.map(y=>({y, v:byYr.get(y)})).filter(p=>Number.isFinite(p.v)) };
+    });
+    const ymax = d3.max(series, s=>d3.max(s.pts, p=>p.v)) || 1;
+    const x = d3.scaleLinear().domain([2010, 2025]).range([m.l, W-m.r]);
+    const y = d3.scaleLinear().domain([0, ymax*1.08]).nice().range([H-m.b, m.t]);
+
+    const svg = d3.select(stage).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).style('display','block').style('max-width','100%');
+    // gridlines
+    svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('stroke','#e9e9e9').attr('stroke-dasharray','2 2');
+    svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x',m.l-8).attr('y',d=>y(d)).attr('dy','0.35em').attr('text-anchor','end').attr('fill','#666').style('font-size','12px').text(d=>metric==='severity'?d:fmtShort(d));
+    svg.append('g').selectAll('text').data([2010,2013,2016,2019,2022,2025]).join('text').attr('x',d=>x(d)).attr('y',H-6).attr('text-anchor','middle').attr('fill','#666').style('font-size','12px').text(d=>d);
+
+    // active year marker
+    svg.append('line').attr('x1',x(year)).attr('x2',x(year)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#bbb').attr('stroke-width',1.2).attr('stroke-dasharray','4 3');
+
+    const line = d3.line().x(d=>x(d.y)).y(d=>y(d.v));
+    const endLabels = [];
+    series.forEach(s=>{
+      svg.append('path').datum(s.pts).attr('fill','none').attr('stroke',s.color).attr('stroke-width',2.2).attr('d',line);
+      svg.selectAll(null).data(s.pts).join('circle').attr('cx',d=>x(d.y)).attr('cy',d=>y(d.v)).attr('r',d=>d.y===year?4.5:2.2).attr('fill',s.color).attr('stroke','#fff').attr('stroke-width',1);
+      const last = s.pts[s.pts.length-1];
+      if(last) endLabels.push({name:s.name, color:s.color, y0:y(last.v), v:last.v});
+    });
+
+    // De-conflict right-side OWID labels
+    endLabels.sort((a,b)=>a.y0-b.y0);
+    for(let i=1;i<endLabels.length;i++){
+      if(endLabels[i].y0 - endLabels[i-1].y0 < 15) endLabels[i].y0 = endLabels[i-1].y0 + 15;
+    }
+    endLabels.forEach(lb=>{
+      svg.append('text').attr('x',W-m.r+8).attr('y',lb.y0).attr('dy','0.35em').attr('fill',lb.color).style('font-size','12px').style('font-weight','600')
+        .text((lb.name.length>16?lb.name.slice(0,15)+'…':lb.name)+' ('+METRICS[metric].fmt(lb.v)+')');
+    });
+
+    // Hover crosshair
+    const cross = svg.append('line').attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#002147').attr('stroke-opacity',0.35).style('display','none');
+    const tip = mkTip();
+    svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',W-m.l-m.r).attr('height',H-m.t-m.b).attr('fill','transparent')
+      .on('pointermove',ev=>{
+        const [sx,sy] = d3.pointer(ev,svg.node());
+        const yr = Math.max(2010, Math.min(2025, Math.round(x.invert(sx))));
+        cross.attr('x1',x(yr)).attr('x2',x(yr)).style('display',null);
+        const lines = [String(yr)];
+        series.forEach(s=>{
+          const pt = s.pts.find(p=>p.y===yr);
+          lines.push(s.name+': '+(pt?METRICS[metric].fmt(pt.v):'—'));
+        });
+        tip.show(lines, sx, sy);
+      })
+      .on('pointerleave',()=>{ cross.style('display','none'); tip.hide(); });
+  }
+
+  function renderMap(){
+    stage.replaceChildren();
+    if(!window.INDIA_MAP){ stage.textContent='Map geometry not loaded.'; return; }
+    const normPlace = p => p==='D & N Haveli and Daman & Diu' ? 'Dadra & Nagar Haveli and Daman & Diu' : p;
+    const byPlace = new Map(ROWS.filter(r=>+r.year===year && r.level==='State/UT').map(r=>[normPlace(r.place), +r[metric]]));
+    const prevPlace = new Map(ROWS.filter(r=>+r.year===(year-1) && r.level==='State/UT').map(r=>[normPlace(r.place), +r[metric]]));
+    const vals = [...byPlace.values()].filter(Number.isFinite);
+    const bins = FIXED_BINS[metric] || FIXED_BINS.killed;
+    const scale = d3.scaleThreshold().domain(bins).range(MAP_COLORS);
+
+    const grid = document.createElement('div'); grid.className='owid-mapgrid';
+    const mapCol = document.createElement('div'); mapCol.className='owid-mapcol';
+    const sideCol = document.createElement('div'); sideCol.className='owid-top10';
+    grid.appendChild(mapCol); grid.appendChild(sideCol);
+    stage.appendChild(grid);
+
+    const W = Math.max(280, mapCol.clientWidth||500), H = 400;
+    const svg = d3.select(mapCol).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).attr('viewBox','0 0 '+INDIA_MAP.w+' '+INDIA_MAP.h).style('display','block').style('margin','0 auto').style('max-width','100%').style('cursor','grab');
+    const defs = svg.append('defs');
+    const pat = defs.append('pattern').attr('id','noDataPat').attr('patternUnits','userSpaceOnUse').attr('width',6).attr('height',6).attr('patternTransform','rotate(-45 3 3)');
+    pat.append('path').attr('d','M -1,3 l 8,0').attr('stroke','#bbb').attr('stroke-width',1.2);
+
+    const g = svg.append('g');
+    const zoom = d3.zoom().scaleExtent([1, 6]).on('zoom', ev => g.attr('transform', ev.transform));
+    svg.call(zoom);
+
+    const tools = document.createElement('div'); tools.className='owid-maptools';
+    tools.innerHTML = '<button class="owid-zbtn" type="button" title="Zoom in">+</button><button class="owid-zbtn" type="button" title="Zoom out">−</button><button class="owid-zbtn" type="button" title="Reset zoom" style="font-size:13px">⟲</button>';
+    const [bzIn, bzOut, bzRes] = tools.querySelectorAll('button');
+    bzIn.onclick = () => svg.transition().duration(200).call(zoom.scaleBy, 1.45);
+    bzOut.onclick = () => svg.transition().duration(200).call(zoom.scaleBy, 1/1.45);
+    bzRes.onclick = () => svg.transition().duration(200).call(zoom.transform, d3.zoomIdentity);
+    mapCol.appendChild(tools);
+
+    const tip = document.createElement('div'); tip.className='owid-tip'; tip.hidden=true; mapCol.appendChild(tip);
+    function showMapTip(d, px, py){
+      const v = byPlace.get(d.name);
+      const pts = ROWS.filter(r=>normPlace(r.place)===d.name && Number.isFinite(+r[metric])).map(r=>({y:+r.year, v:+r[metric]})).sort((a,b)=>a.y-b.y);
+      let spark = '';
+      if(pts.length>1){
+        const sx=d3.scaleLinear().domain([2010,2025]).range([4,136]);
+        const sy=d3.scaleLinear().domain([0,d3.max(pts,p=>p.v)||1]).range([28,4]);
+        const lp=d3.line().x(p=>sx(p.y)).y(p=>sy(p.v))(pts);
+        const curPt=pts.find(p=>p.y===year);
+        spark = '<svg width="140" height="32" style="display:block;margin-top:5px"><path d="'+lp+'" fill="none" stroke="#002147" stroke-width="1.5"/>'+(curPt?'<circle cx="'+sx(curPt.y)+'" cy="'+sy(curPt.v)+'" r="3" fill="#ce261e"/>':'')+'</svg>';
+      }
+      tip.innerHTML = '<div class="owid-tip-h">'+d.name+' ('+year+')</div>'
+        +'<div style="font-size:15px;font-weight:700;color:#2d2e2d">'+(Number.isFinite(v)?METRICS[metric].fmt(v):'No data')+'</div>'
+        +'<div style="font-size:11px;color:#767676">'+METRICS[metric].title+'</div>'
+        +spark+'<div style="font-size:10.5px;color:#767676;margin-top:2px">Click to add/remove in Chart</div>';
+      tip.hidden=false;
+      const w=mapCol.clientWidth, tw=tip.offsetWidth;
+      tip.style.left = Math.max(4, Math.min(w-tw-4, px+14))+'px';
+      tip.style.top = Math.max(4, py-16)+'px';
+    }
+
+    const paths = g.selectAll('path').data(INDIA_MAP.states).join('path')
+      .attr('d',d=>d.d)
+      .attr('fill',d=>{const v=byPlace.get(d.name);return Number.isFinite(v)?scale(v):'url(#noDataPat)';})
+      .attr('stroke','#555').attr('stroke-width',1.1).style('cursor','pointer')
+      .on('pointermove',function(ev,d){
+        d3.select(this).attr('stroke','#000').attr('stroke-width',2.2).raise();
+        const [px,py] = d3.pointer(ev,mapCol);
+        showMapTip(d, px, py);
+      })
+      .on('pointerleave',function(){
+        d3.select(this).attr('stroke','#555').attr('stroke-width',1.1);
+        tip.hidden=true;
+      })
+      .on('click',(ev,d)=>{
+        if(selected.includes(d.name)){ if(selected.length>1) selected=selected.filter(x=>x!==d.name); }
+        else selected = [...selected.slice(0,7), d.name];
+        renderEntities();
+      });
+
+    // Top 10 States side list (updates live with year)
+    const top10 = ROWS.filter(r=>+r.year===year && r.level==='State/UT' && Number.isFinite(+r[metric]))
+      .map(r=>({name:r.place, norm:normPlace(r.place), val:+r[metric]}))
+      .sort((a,b)=>b.val-a.val)
+      .slice(0,10);
+    const maxV = top10[0] ? top10[0].val : 1;
+    sideCol.innerHTML = '<h3>Top 10 States / UTs ('+year+')</h3><p class="owid-top10-sub">'+METRICS[metric].title+(year>2010?' · vs '+(year-1):'')+'</p>';
+    top10.forEach((it, idx)=>{
+      const pv = prevPlace.get(it.norm);
+      const chg = (Number.isFinite(pv) && pv>0) ? (it.val - pv)/pv*100 : NaN;
+      const chgHtml = Number.isFinite(chg) ? '<span class="owid-tchg" style="color:'+(chg<0?'#1a7f4b':chg>0?'#ce261e':'#767676')+'">'+(chg>0?'+':'')+chg.toFixed(1)+'%</span>' : '';
+      const row = document.createElement('div'); row.className='owid-trow';
+      row.innerHTML = '<span class="owid-trank">'+(idx+1)+'</span>'
+        +'<span class="owid-tname" title="'+it.name+'">'+it.name+'</span>'
+        +'<span class="owid-tval">'+METRICS[metric].fmt(it.val)+chgHtml+'</span>'
+        +'<span class="owid-tbar"><i style="width:'+Math.max(4, it.val/maxV*100).toFixed(1)+'%"></i></span>';
+      row.onpointerenter = () => {
+        paths.attr('stroke', d=>d.name===it.norm?'#000':'#555').attr('stroke-width', d=>d.name===it.norm?2.8:1.1);
+        paths.filter(d=>d.name===it.norm).raise();
+      };
+      row.onpointerleave = () => paths.attr('stroke','#555').attr('stroke-width',1.1);
+      row.onclick = () => {
+        if(selected.includes(it.name)){ if(selected.length>1) selected=selected.filter(x=>x!==it.name); }
+        else selected = [...selected.slice(0,7), it.name];
+        renderEntities();
+      };
+      sideCol.appendChild(row);
+    });
+
+    // Fixed Legend
+    const leg = document.createElement('div'); leg.className='owid-legend';
+    const nd = document.createElement('span');
+    nd.style.display='inline-flex'; nd.style.alignItems='center'; nd.style.gap='4px'; nd.style.marginRight='10px';
+    nd.innerHTML = '<i class="owid-sw" style="background:repeating-linear-gradient(-45deg,#ccc,#ccc 2px,#fff 2px,#fff 4px);border:1px solid #ccc"></i>No data';
+    leg.appendChild(nd);
+    MAP_COLORS.forEach((c,i)=>{
+      const span = document.createElement('span');
+      span.style.display='inline-flex'; span.style.alignItems='center'; span.style.gap='4px'; span.style.marginRight='8px';
+      const sw = document.createElement('i'); sw.className='owid-sw'; sw.style.background=c;
+      span.appendChild(sw);
+      const lo = i===0 ? 0 : bins[i-1];
+      const lbl = i<bins.length ? (METRICS[metric].fmt(lo)+'–'+METRICS[metric].fmt(bins[i])) : (METRICS[metric].fmt(lo)+'+');
+      span.appendChild(document.createTextNode(lbl));
+      leg.appendChild(span);
+    });
+    mapCol.appendChild(leg);
+  }
+
+  function renderTable(){
+    stage.replaceChildren();
+    const cur = ROWS.filter(r=>+r.year===year && r.level==='State/UT');
+    const base = new Map(ROWS.filter(r=>+r.year===2010 && r.level==='State/UT').map(r=>[r.place, +r[metric]]));
+    const data = cur.map(r=>{
+      const v = +r[metric], b = base.get(r.place);
+      const chg = (Number.isFinite(v)&&Number.isFinite(b)&&b>0) ? (v-b)/b*100 : NaN;
+      return { place:r.place, val:v, b2010:b, chg };
+    }).sort((a,b)=>{
+      if(sortCol==='place') return sortDir*a.place.localeCompare(b.place);
+      const av=Number.isFinite(a[sortCol])?a[sortCol]:-1e12, bv=Number.isFinite(b[sortCol])?b[sortCol]:-1e12;
+      return sortDir*(av-bv);
+    });
+
+    const wrap = document.createElement('div'); wrap.className='owid-tblwrap';
+    const tbl = document.createElement('table'); tbl.className='owid-tbl';
+    tbl.innerHTML = '<thead><tr><th data-c="place">State / UT</th><th data-c="val">'+year+'</th><th data-c="b2010">2010</th><th data-c="chg">Change since 2010</th></tr></thead><tbody></tbody>';
+    tbl.querySelectorAll('th').forEach(th=>th.onclick=()=>{
+      const c=th.getAttribute('data-c');
+      if(sortCol===c) sortDir=-sortDir; else { sortCol=c; sortDir=c==='place'?1:-1; }
+      renderTable();
+    });
+    const tb = tbl.querySelector('tbody');
+    data.forEach(d=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>'+d.place+'</td><td>'+(Number.isFinite(d.val)?METRICS[metric].fmt(d.val):'—')+'</td><td>'+(Number.isFinite(d.b2010)?METRICS[metric].fmt(d.b2010):'—')+'</td><td style="color:'+(d.chg<0?'#1a7f4b':d.chg>0?'#ce261e':'inherit')+'">'+(Number.isFinite(d.chg)?(d.chg>0?'+':'')+d.chg.toFixed(1)+'%':'—')+'</td>';
+      tb.appendChild(tr);
+    });
+    wrap.appendChild(tbl);
+    stage.appendChild(wrap);
+  }
+
+  function renderAll(){
+    syncURL();
+    document.getElementById('g-metric').value = metric;
+    document.querySelectorAll('.owid-tab').forEach(x=>x.classList.toggle('on', x.getAttribute('data-mode')===mode));
+    renderHeader();
+    renderEntities();
+    if(mode==='chart') renderChart();
+    else if(mode==='map') renderMap();
+    else renderTable();
+  }
+
+  document.getElementById('g-metric').onchange = e => { metric = e.target.value; renderAll(); };
+  document.getElementById('g-add').onchange = e => {
+    const v = e.target.value; e.target.value = '';
+    if(v && !selected.includes(v)){ selected = [...selected, v]; renderAll(); }
+  };
+  slider.oninput = e => { year = +e.target.value; renderAll(); };
+  document.getElementById('g-play').onclick = () => {
+    const btn = document.getElementById('g-play');
+    if(playTimer){ clearInterval(playTimer); playTimer=null; btn.textContent='▶'; return; }
+    if(year>=2025) year=2010;
+    btn.textContent='❚❚';
+    playTimer = setInterval(()=>{
+      year++;
+      if(year>2025){ clearInterval(playTimer); playTimer=null; btn.textContent='▶'; year=2025; }
+      renderAll();
+    }, 500);
+  };
+  document.querySelectorAll('.owid-tab').forEach(b=>b.onclick=()=>{
+    mode = b.getAttribute('data-mode');
+    document.querySelectorAll('.owid-tab').forEach(x=>x.classList.toggle('on', x===b));
+    renderAll();
+  });
+  document.getElementById('g-dl-svg').onclick = () => {
+    const svg = stage.querySelector('svg');
+    if(!svg) return;
+    const blob = new Blob([svg.outerHTML], {type:'image/svg+xml'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'india-road-accidents-'+metric+'-'+year+'.svg'; a.click();
+  };
+  document.getElementById('g-dl-csv').onclick = () => {
+    const rows = [['year','place',metric], ...ROWS.filter(r=>selected.includes(r.place)||mode!=='chart').map(r=>[r.year,r.place,r[metric]])];
+    const csv = rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'india-road-accidents-'+metric+'.csv'; a.click();
+  };
+  window.addEventListener('resize', renderAll);
+
+  d3.csv('data/stateyears.csv').then(data=>{
+    ROWS = data;
+    const names = [...new Set(data.map(r=>r.place))].sort((a,b)=>a==='India'?-1:b==='India'?1:a.localeCompare(b));
+    const addSel = document.getElementById('g-add');
+    names.forEach(n=>addSel.appendChild(new Option(n,n)));
+    renderAll();
+  });
+
+  // ---------- Second Card: Causes Grapher (2019–2025)
+  d3.csv('data/factors.csv').then(raw=>{
+    const hasYr = raw.length && 'year' in raw[0];
+    if(!hasYr) raw.forEach(r=>r.year='2022');
+    const FROWS = raw.filter(r=>r.geography==='State/UT'||r.geography==='India');
+    let cmode = 'bars', cfactor = 'Traffic violation', cmetric = 'accidents', cyear = hasYr?2025:2022, cplace = 'All India', ccat = '';
+    if(!hasYr) document.getElementById('c-slider').closest('.owid-timeline').style.display='none';
+    let cplay = null, csortCol = 'val', csortDir = -1;
+    const cstage = document.getElementById('c-stage');
+    const cslider = document.getElementById('c-slider');
+    const cyrLbl = document.getElementById('c-yr-lbl');
+
+    const places = [...new Set(FROWS.map(r=>r.place))].sort((a,b)=>a==='All India'?-1:b==='All India'?1:a.localeCompare(b));
+    const placeSel = document.getElementById('c-place');
+    places.forEach(p=>placeSel.appendChild(new Option(p,p)));
+    placeSel.value = cplace;
+
+    const normMapName = p => (p==='D & N Haveli'||p==='D & N Haveli and Daman & Diu') ? 'Dadra & Nagar Haveli and Daman & Diu' : (p==='A & N Islands' ? 'Andaman & Nicobar Islands' : p);
+    const valOf = r => !r ? NaN : (cmetric==='severity' ? (+r.accidents ? +r.killed/+r.accidents*100 : NaN) : +r[cmetric]);
+    const fmtVal = v => !Number.isFinite(v) ? '—' : (cmetric==='severity' ? v.toFixed(1) : d3.format(',.0f')(v));
+
+    function syncCats(){
+      const cats = [...new Set(FROWS.filter(r=>r.factor===cfactor && r.place==='All India').map(r=>r.category))];
+      if(ccat!=='__ALL__' && !cats.includes(ccat)) ccat = '__ALL__';
+      const sel = document.getElementById('c-cat');
+      sel.replaceChildren(new Option('All categories (Total)','__ALL__'), ...cats.map(c=>new Option(c,c)));
+      sel.value = ccat;
+      document.getElementById('c-cat-wrap').style.display = cmode==='map' ? 'inline-block' : 'none';
+    }
+
+    function renderCauseHeader(){
+      const mText = cmetric==='killed' ? 'Persons killed' : (cmetric==='severity' ? 'Fatality rate' : 'Road accidents');
+      const catLabel = ccat==='__ALL__' ? 'All categories' : ccat;
+      document.getElementById('c-title').textContent = mText + ' by ' + cfactor.toLowerCase() + (cmode==='map' && catLabel ? ' — ' + catLabel : '');
+      document.getElementById('c-yr').textContent = cyear;
+      document.getElementById('c-sub').textContent = cmode==='map'
+        ? 'State-wise distribution for “' + catLabel + '” across India (' + cyear + ').'
+        : 'Breakdown by ' + cfactor.toLowerCase() + ' in ' + cplace + ' (2019–2025). Click any bar to view it on the Map.';
+      cyrLbl.textContent = cyear;
+      cslider.value = cyear;
+    }
+
+    function renderCauseBars(){
+      cstage.replaceChildren();
+      const rows = FROWS.filter(r=>+r.year===cyear && r.place===cplace && r.factor===cfactor)
+        .map(r=>({cat:r.category, v:valOf(r), acc:+r.accidents, kill:+r.killed}))
+        .filter(d=>Number.isFinite(d.v)).sort((a,b)=>b.v-a.v);
+      if(!rows.length){ cstage.innerHTML='<p style="color:#767676;padding:24px 0">No data for this selection.</p>'; return; }
+      const tot = (cmetric==='accidents'||cmetric==='killed') ? d3.sum(rows,d=>d.v) : 0;
+      const W = Math.max(320, cstage.clientWidth||880), rowH = 28;
+      const lw = Math.min(260, Math.max(110, Math.round(d3.max(rows,d=>d.cat.length)*6.5)+12));
+      const m = {l:lw, r:88, t:10, b:16}, H = rows.length*rowH + m.t + m.b;
+      const x = d3.scaleLinear().domain([0, d3.max(rows,d=>d.v)||1]).range([m.l, W-m.r]);
+      const svg = d3.select(cstage).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).style('display','block').style('max-width','100%');
+      const tip = document.createElement('div'); tip.className='owid-tip'; tip.hidden=true; cstage.appendChild(tip);
+
+      const g = svg.selectAll('g.r').data(rows).join('g').attr('transform',(d,i)=>'translate(0,'+(m.t+i*rowH)+')').style('cursor','pointer');
+      g.append('text').attr('x',m.l-8).attr('y',rowH/2).attr('dy','0.35em').attr('text-anchor','end').attr('fill','#2d2e2d').style('font-size','12.5px').text(d=>d.cat.length>36?d.cat.slice(0,35)+'…':d.cat);
+      g.append('rect').attr('x',m.l).attr('y',5).attr('height',rowH-10).attr('rx',2).attr('width',d=>Math.max(2, x(d.v)-m.l)).attr('fill',d=>d.cat===ccat?'#99000d':'#ce261e').attr('opacity',d=>!ccat||d.cat===ccat?0.9:0.72);
+      g.append('text').attr('x',d=>x(d.v)+6).attr('y',rowH/2).attr('dy','0.35em').attr('fill','#333').style('font-size','12px').style('font-weight','600')
+        .text(d=>fmtVal(d.v)+(tot?' ('+(d.v/tot*100).toFixed(1)+'%)':''));
+      g.append('rect').attr('x',0).attr('y',0).attr('width',W).attr('height',rowH).attr('fill','transparent')
+        .on('pointermove',(ev,d)=>{
+          const [px,py]=d3.pointer(ev,cstage);
+          tip.innerHTML='<div class="owid-tip-h">'+d.cat+' ('+cyear+')</div>'
+            +'<div>Accidents: <b>'+d3.format(',.0f')(d.acc)+'</b></div>'
+            +'<div>Killed: <b>'+d3.format(',.0f')(d.kill)+'</b></div>'
+            +'<div style="font-size:11px;color:#767676;margin-top:2px">Click to map this cause across India</div>';
+          tip.hidden=false;
+          tip.style.left=Math.max(4,Math.min(cstage.clientWidth-tip.offsetWidth-4,px+14))+'px';
+          tip.style.top=Math.max(4,py-16)+'px';
+        })
+        .on('pointerleave',()=>{tip.hidden=true;})
+        .on('click',(ev,d)=>{ ccat=d.cat; cmode='map'; renderCauseAll(); });
+    }
+
+    function aggByPlace(yr){
+      const sub = FROWS.filter(r=>+r.year===yr && r.geography==='State/UT' && r.factor===cfactor && (ccat==='__ALL__' || r.category===ccat));
+      if(ccat!=='__ALL__') return sub.map(r=>({place:r.place, norm:normMapName(r.place), val:valOf(r)}));
+      const grp = d3.group(sub, r=>r.place);
+      return [...grp.entries()].map(([pl, rs])=>{
+        const acc = d3.sum(rs, r=>+r.accidents||0), kill = d3.sum(rs, r=>+r.killed||0);
+        const v = cmetric==='severity' ? (acc ? kill/acc*100 : NaN) : (cmetric==='killed' ? kill : acc);
+        return {place:pl, norm:normMapName(pl), val:v};
+      });
+    }
+
+    function renderCauseMap(){
+      cstage.replaceChildren();
+      if(!window.INDIA_MAP){ cstage.textContent='Map geometry not loaded.'; return; }
+      const curRows = aggByPlace(cyear);
+      const prevRows = aggByPlace(cyear-1);
+      const byPlace = new Map(curRows.map(r=>[r.norm, r.val]));
+      const prevPlace = new Map(prevRows.map(r=>[r.norm, r.val]));
+      const catLabel = ccat==='__ALL__' ? 'All categories' : ccat;
+
+      // Fixed bins across 2019–2025 for this factor + category + metric
+      const allCatsVals = [2019,2020,2021,2022,2023,2024,2025].flatMap(y=>aggByPlace(y).map(r=>r.val)).filter(Number.isFinite);
+      const maxAll = d3.max(allCatsVals) || 100;
+      const step = maxAll / 6;
+      const bins = cmetric==='severity' ? [20,30,40,50,65] : [1,2,3,4,5].map(k=>Math.max(1, Math.round(step*k/50)*50 || Math.round(step*k)));
+      const scale = d3.scaleThreshold().domain(bins).range(MAP_COLORS);
+
+      const grid = document.createElement('div'); grid.className='owid-mapgrid';
+      const mapCol = document.createElement('div'); mapCol.className='owid-mapcol';
+      const sideCol = document.createElement('div'); sideCol.className='owid-top10';
+      grid.appendChild(mapCol); grid.appendChild(sideCol);
+      cstage.appendChild(grid);
+
+      const W = Math.max(280, mapCol.clientWidth||500), H = 380;
+      const svg = d3.select(mapCol).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).attr('viewBox','0 0 '+INDIA_MAP.w+' '+INDIA_MAP.h).style('display','block').style('margin','0 auto').style('max-width','100%').style('cursor','grab');
+      const defs = svg.append('defs');
+      const pat = defs.append('pattern').attr('id','noDataPatC').attr('patternUnits','userSpaceOnUse').attr('width',6).attr('height',6).attr('patternTransform','rotate(-45 3 3)');
+      pat.append('path').attr('d','M -1,3 l 8,0').attr('stroke','#bbb').attr('stroke-width',1.2);
+      const g = svg.append('g');
+      const zoom = d3.zoom().scaleExtent([1,6]).on('zoom',ev=>g.attr('transform',ev.transform));
+      svg.call(zoom);
+
+      const tip = document.createElement('div'); tip.className='owid-tip'; tip.hidden=true; mapCol.appendChild(tip);
+      const paths = g.selectAll('path').data(INDIA_MAP.states).join('path')
+        .attr('d',d=>d.d)
+        .attr('fill',d=>{const v=byPlace.get(d.name);return Number.isFinite(v)?scale(v):'url(#noDataPatC)';})
+        .attr('stroke','#555').attr('stroke-width',1.1).style('cursor','pointer')
+        .on('pointermove',function(ev,d){
+          d3.select(this).attr('stroke','#000').attr('stroke-width',2.2).raise();
+          const [px,py]=d3.pointer(ev,mapCol);
+          const v=byPlace.get(d.name);
+          tip.innerHTML='<div class="owid-tip-h">'+d.name+' ('+cyear+')</div>'
+            +'<div style="font-size:15px;font-weight:700">'+fmtVal(v)+'</div>'
+            +'<div style="font-size:11px;color:#767676">'+catLabel+'</div>';
+          tip.hidden=false;
+          tip.style.left=Math.max(4,Math.min(mapCol.clientWidth-tip.offsetWidth-4,px+14))+'px';
+          tip.style.top=Math.max(4,py-16)+'px';
+        })
+        .on('pointerleave',function(){d3.select(this).attr('stroke','#555').attr('stroke-width',1.1);tip.hidden=true;});
+
+      // Top 10 States for this cause
+      const top10 = curRows.map(r=>({name:r.place, norm:r.norm, val:r.val}))
+        .filter(d=>Number.isFinite(d.val)).sort((a,b)=>b.val-a.val).slice(0,10);
+      const maxV = top10[0] ? top10[0].val : 1;
+      sideCol.innerHTML = '<h3>Top 10 States ('+cyear+')</h3><p class="owid-top10-sub">'+catLabel+(cyear>2019?' · vs '+(cyear-1):'')+'</p>';
+      top10.forEach((it,idx)=>{
+        const pv = prevPlace.get(it.norm);
+        const chg = (Number.isFinite(pv)&&pv>0) ? (it.val-pv)/pv*100 : NaN;
+        const chgHtml = Number.isFinite(chg) ? '<span class="owid-tchg" style="color:'+(chg<0?'#1a7f4b':chg>0?'#ce261e':'#767676')+'">'+(chg>0?'+':'')+chg.toFixed(1)+'%</span>' : '';
+        const row = document.createElement('div'); row.className='owid-trow';
+        row.innerHTML = '<span class="owid-trank">'+(idx+1)+'</span><span class="owid-tname" title="'+it.name+'">'+it.name+'</span><span class="owid-tval">'+fmtVal(it.val)+chgHtml+'</span><span class="owid-tbar"><i style="width:'+Math.max(4,it.val/maxV*100).toFixed(1)+'%"></i></span>';
+        row.onpointerenter = () => { paths.attr('stroke',d=>d.name===it.norm?'#000':'#555').attr('stroke-width',d=>d.name===it.norm?2.8:1.1); paths.filter(d=>d.name===it.norm).raise(); };
+        row.onpointerleave = () => paths.attr('stroke','#555').attr('stroke-width',1.1);
+        sideCol.appendChild(row);
+      });
+
+      const leg = document.createElement('div'); leg.className='owid-legend';
+      MAP_COLORS.forEach((c,i)=>{
+        const span=document.createElement('span'); span.style.display='inline-flex'; span.style.alignItems='center'; span.style.gap='4px'; span.style.marginRight='8px';
+        const sw=document.createElement('i'); sw.className='owid-sw'; sw.style.background=c; span.appendChild(sw);
+        const lo=i===0?0:bins[i-1];
+        span.appendChild(document.createTextNode(i<bins.length?(d3.format(',.0f')(lo)+'–'+d3.format(',.0f')(bins[i])):(d3.format(',.0f')(lo)+'+')));
+        leg.appendChild(span);
+      });
+      mapCol.appendChild(leg);
+    }
+
+    function renderCauseTrend(){
+      cstage.replaceChildren();
+      const yrs = [2019,2020,2021,2022,2023,2024,2025];
+      const topCats = FROWS.filter(r=>+r.year===cyear && r.place===cplace && r.factor===cfactor)
+        .map(r=>({cat:r.category, v:valOf(r)})).filter(d=>Number.isFinite(d.v))
+        .sort((a,b)=>b.v-a.v).slice(0,6).map(d=>d.cat);
+      const series = topCats.map((cat,i)=>{
+        const byY = new Map(FROWS.filter(r=>r.place===cplace && r.factor===cfactor && r.category===cat).map(r=>[+r.year, valOf(r)]));
+        return {name:cat, color:PAL[i%PAL.length], pts:yrs.map(y=>({y, v:byY.get(y)})).filter(p=>Number.isFinite(p.v))};
+      });
+      const W = Math.max(320, cstage.clientWidth||880), H = 360, m = {l:54, r:165, t:18, b:28};
+      const ymax = d3.max(series, s=>d3.max(s.pts, p=>p.v)) || 1;
+      const x = d3.scaleLinear().domain([2019,2025]).range([m.l, W-m.r]);
+      const y = d3.scaleLinear().domain([0, ymax*1.08]).nice().range([H-m.b, m.t]);
+      const svg = d3.select(cstage).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).style('display','block').style('max-width','100%');
+      svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('stroke','#e9e9e9').attr('stroke-dasharray','2 2');
+      svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x',m.l-8).attr('y',d=>y(d)).attr('dy','0.35em').attr('text-anchor','end').attr('fill','#666').style('font-size','12px').text(d=>cmetric==='severity'?d:fmtShort(d));
+      svg.append('g').selectAll('text').data(yrs).join('text').attr('x',d=>x(d)).attr('y',H-6).attr('text-anchor','middle').attr('fill','#666').style('font-size','12px').text(d=>d);
+      svg.append('line').attr('x1',x(cyear)).attr('x2',x(cyear)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#bbb').attr('stroke-dasharray','4 3');
+      const line = d3.line().x(d=>x(d.y)).y(d=>y(d.v));
+      const lbs = [];
+      series.forEach(s=>{
+        svg.append('path').datum(s.pts).attr('fill','none').attr('stroke',s.color).attr('stroke-width',2.2).attr('d',line);
+        svg.selectAll(null).data(s.pts).join('circle').attr('cx',d=>x(d.y)).attr('cy',d=>y(d.v)).attr('r',d=>d.y===cyear?4.5:2.5).attr('fill',s.color).attr('stroke','#fff').attr('stroke-width',1);
+        const last=s.pts[s.pts.length-1]; if(last) lbs.push({name:s.name, color:s.color, y0:y(last.v), v:last.v});
+      });
+      lbs.sort((a,b)=>a.y0-b.y0);
+      for(let i=1;i<lbs.length;i++) if(lbs[i].y0-lbs[i-1].y0<15) lbs[i].y0=lbs[i-1].y0+15;
+      lbs.forEach(lb=>{
+        svg.append('text').attr('x',W-m.r+8).attr('y',lb.y0).attr('dy','0.35em').attr('fill',lb.color).style('font-size','12px').style('font-weight','600')
+          .text((lb.name.length>20?lb.name.slice(0,19)+'…':lb.name)+' ('+fmtVal(lb.v)+')');
+      });
+    }
+
+    function renderCauseTable(){
+      cstage.replaceChildren();
+      const cur = FROWS.filter(r=>+r.year===cyear && r.place===cplace && r.factor===cfactor);
+      const base = new Map(FROWS.filter(r=>+r.year===2019 && r.place===cplace && r.factor===cfactor).map(r=>[r.category, valOf(r)]));
+      const data = cur.map(r=>{
+        const v=valOf(r), b=base.get(r.category);
+        const chg=(Number.isFinite(v)&&Number.isFinite(b)&&b>0)?(v-b)/b*100:NaN;
+        return {cat:r.category, val:v, b2019:b, chg};
+      }).sort((a,b)=>{
+        if(csortCol==='cat') return csortDir*a.cat.localeCompare(b.cat);
+        return csortDir*((Number.isFinite(a[csortCol])?a[csortCol]:-1e12)-(Number.isFinite(b[csortCol])?b[csortCol]:-1e12));
+      });
+      const wrap=document.createElement('div'); wrap.className='owid-tblwrap';
+      const tbl=document.createElement('table'); tbl.className='owid-tbl';
+      tbl.innerHTML='<thead><tr><th data-c="cat">Category</th><th data-c="val">'+cyear+'</th><th data-c="b2019">2019</th><th data-c="chg">Change since 2019</th></tr></thead><tbody></tbody>';
+      tbl.querySelectorAll('th').forEach(th=>th.onclick=()=>{const c=th.getAttribute('data-c');if(csortCol===c)csortDir=-csortDir;else{csortCol=c;csortDir=c==='cat'?1:-1;}renderCauseTable();});
+      const tb=tbl.querySelector('tbody');
+      data.forEach(d=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td>'+d.cat+'</td><td>'+fmtVal(d.val)+'</td><td>'+fmtVal(d.b2019)+'</td><td style="color:'+(d.chg<0?'#1a7f4b':d.chg>0?'#ce261e':'inherit')+'">'+(Number.isFinite(d.chg)?(d.chg>0?'+':'')+d.chg.toFixed(1)+'%':'—')+'</td>';
+        tb.appendChild(tr);
+      });
+      wrap.appendChild(tbl); cstage.appendChild(wrap);
+    }
+
+    function renderCauseAll(){
+      syncCats();
+      renderCauseHeader();
+      document.querySelectorAll('#c-tabs .owid-tab').forEach(x=>x.classList.toggle('on', x.getAttribute('data-cmode')===cmode));
+      if(cmode==='bars') renderCauseBars();
+      else if(cmode==='map') renderCauseMap();
+      else if(cmode==='trend') renderCauseTrend();
+      else renderCauseTable();
+    }
+
+    document.getElementById('c-factor').onchange = e => { cfactor=e.target.value; ccat=''; renderCauseAll(); };
+    document.getElementById('c-metric').onchange = e => { cmetric=e.target.value; renderCauseAll(); };
+    placeSel.onchange = e => { cplace=e.target.value; renderCauseAll(); };
+    document.getElementById('c-cat').onchange = e => { ccat=e.target.value; renderCauseAll(); };
+    cslider.oninput = e => { cyear=+e.target.value; renderCauseAll(); };
+    document.getElementById('c-play').onclick = () => {
+      const btn=document.getElementById('c-play');
+      if(cplay){clearInterval(cplay);cplay=null;btn.textContent='▶';return;}
+      if(cyear>=2025) cyear=2019;
+      btn.textContent='❚❚';
+      cplay=setInterval(()=>{cyear++;if(cyear>2025){clearInterval(cplay);cplay=null;btn.textContent='▶';cyear=2025;}renderCauseAll();},550);
+    };
+    document.querySelectorAll('#c-tabs .owid-tab').forEach(b=>b.onclick=()=>{cmode=b.getAttribute('data-cmode');renderCauseAll();});
+    document.getElementById('c-dl-svg').onclick = () => {
+      const svg=cstage.querySelector('svg'); if(!svg)return;
+      const blob=new Blob([svg.outerHTML],{type:'image/svg+xml'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='india-causes-'+cfactor.toLowerCase().replace(/\s+/g,'-')+'-'+cyear+'.svg'; a.click();
+    };
+    document.getElementById('c-dl-csv').onclick = () => {
+      const sub=FROWS.filter(r=>r.factor===cfactor&&(cmode==='map'?(ccat==='__ALL__'||r.category===ccat):r.place===cplace));
+      const rows=[['year','place','factor','category','accidents','killed','injured'],...sub.map(r=>[r.year,r.place,r.factor,r.category,r.accidents,r.killed,r.injured])];
+      const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+      const blob=new Blob([csv],{type:'text/csv'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='india-causes-'+cfactor.toLowerCase().replace(/\s+/g,'-')+'.csv'; a.click();
+    };
+    window.addEventListener('resize', renderCauseAll);
+    renderCauseAll();
+  });
+
+  // ---------- Third Card: Persons Killed by Road-User Type (2019–2025)
+  d3.csv('data/roadusers.csv').then(RROWS=>{
+    const hasYr = RROWS.length && 'year' in RROWS[0];
+    if(!hasYr) RROWS.forEach(r=>r.year='2022');
+    let rmode = 'bars', rsex = 'total', ryear = hasYr?2025:2022, rplace = 'All India', rcat = '__ALL__';
+    if(!hasYr) document.getElementById('r-slider').closest('.owid-timeline').style.display='none';
+    let rplay = null, rsortCol = 'val', rsortDir = -1;
+    const rstage = document.getElementById('r-stage');
+    const rslider = document.getElementById('r-slider');
+    const ryrLbl = document.getElementById('r-yr-lbl');
+
+    const places = [...new Set(RROWS.map(r=>r.place))].sort((a,b)=>a==='All India'?-1:b==='All India'?1:a.localeCompare(b));
+    const rPlaceSel = document.getElementById('r-place');
+    places.forEach(p=>rPlaceSel.appendChild(new Option(p,p)));
+    rPlaceSel.value = rplace;
+
+    const rCats = [...new Set(RROWS.map(r=>r.road_user))].sort();
+    const rCatSel = document.getElementById('r-cat');
+    rCatSel.replaceChildren(new Option('All road users (Total)','__ALL__'), ...rCats.map(c=>new Option(c,c)));
+    rCatSel.value = rcat;
+
+    const normMapName = p => (p==='D & N Haveli'||p==='D & N Haveli and Daman & Diu') ? 'Dadra & Nagar Haveli and Daman & Diu' : (p==='A & N Islands' ? 'Andaman & Nicobar Islands' : p);
+    const shortRU = s => s.replace('Other Non-Motor vehicles (E-rickshaw)','E-rickshaw & NMV').replace('Cars, Taxis, Vans & LMV','Cars, taxis, vans & LMV');
+    const fmtN = v => Number.isFinite(v) ? d3.format(',.0f')(v) : '—';
+
+    function renderRUHeader(){
+      const catLabel = rcat==='__ALL__' ? 'All road users' : shortRU(rcat);
+      const sexLabel = rsex==='male' ? 'Male ' : (rsex==='female' ? 'Female ' : '');
+      document.getElementById('r-title').textContent = cmodeTitle();
+      function cmodeTitle(){
+        if(rmode==='map') return sexLabel + 'Persons killed — ' + catLabel;
+        return sexLabel + 'Persons killed by road-user type';
+      }
+      document.getElementById('r-yr').textContent = ryear;
+      document.getElementById('r-sub').textContent = rmode==='map'
+        ? 'State-wise fatalities for “' + catLabel + '” across India (' + ryear + ').'
+        : 'Fatalities by road-user category in ' + rplace + ' (2019–2025). Click any bar to map that road user.';
+      ryrLbl.textContent = ryear;
+      rslider.value = ryear;
+      document.getElementById('r-cat-wrap').style.display = rmode==='map' ? 'inline-block' : 'none';
+    }
+
+    function renderRUBars(){
+      rstage.replaceChildren();
+      const rows = RROWS.filter(r=>+r.year===ryear && r.place===rplace)
+        .map(r=>({cat:r.road_user, label:shortRU(r.road_user), m:+r.male||0, f:+r.female||0, v:+r[rsex]}))
+        .filter(d=>Number.isFinite(d.v)).sort((a,b)=>b.v-a.v);
+      if(!rows.length){ rstage.innerHTML='<p style="color:#767676;padding:24px 0">No data for this selection.</p>'; return; }
+      const tot = d3.sum(rows, d=>d.v) || 0;
+      const W = Math.max(320, rstage.clientWidth||880), rowH = 30;
+      const lw = Math.min(220, Math.max(110, Math.round(d3.max(rows,d=>d.label.length)*6.5)+12));
+      const m = {l:lw, r:92, t:26, b:16}, H = rows.length*rowH + m.t + m.b;
+      const x = d3.scaleLinear().domain([0, d3.max(rows,d=>d.v)||1]).range([m.l, W-m.r]);
+      const svg = d3.select(rstage).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).style('display','block').style('max-width','100%');
+      if(rsex==='total'){
+        svg.append('rect').attr('x',m.l).attr('y',6).attr('width',10).attr('height',10).attr('rx',2).attr('fill','#002147');
+        svg.append('text').attr('x',m.l+15).attr('y',15).style('font-size','12px').attr('fill','#333').text('Male');
+        svg.append('rect').attr('x',m.l+58).attr('y',6).attr('width',10).attr('height',10).attr('rx',2).attr('fill','#ce261e');
+        svg.append('text').attr('x',m.l+73).attr('y',15).style('font-size','12px').attr('fill','#333').text('Female');
+      }
+      const tip = document.createElement('div'); tip.className='owid-tip'; tip.hidden=true; rstage.appendChild(tip);
+      const g = svg.selectAll('g.r').data(rows).join('g').attr('transform',(d,i)=>'translate(0,'+(m.t+i*rowH)+')').style('cursor','pointer');
+      g.append('text').attr('x',m.l-8).attr('y',rowH/2).attr('dy','0.35em').attr('text-anchor','end').attr('fill','#2d2e2d').style('font-size','12.5px').text(d=>d.label);
+      if(rsex==='total'){
+        g.append('rect').attr('x',m.l).attr('y',5).attr('height',rowH-10).attr('rx',2).attr('width',d=>Math.max(1, x(d.m)-m.l)).attr('fill','#002147');
+        g.append('rect').attr('x',d=>x(d.m)).attr('y',5).attr('height',rowH-10).attr('rx',2).attr('width',d=>Math.max(1, x(d.m+d.f)-x(d.m))).attr('fill','#ce261e');
+      } else {
+        g.append('rect').attr('x',m.l).attr('y',5).attr('height',rowH-10).attr('rx',2).attr('width',d=>Math.max(2, x(d.v)-m.l)).attr('fill',rsex==='male'?'#002147':'#ce261e');
+      }
+      g.append('text').attr('x',d=>x(d.v)+6).attr('y',rowH/2).attr('dy','0.35em').attr('fill','#333').style('font-size','12px').style('font-weight','600')
+        .text(d=>fmtN(d.v)+(tot?' ('+(d.v/tot*100).toFixed(1)+'%)':''));
+      g.append('rect').attr('x',0).attr('y',0).attr('width',W).attr('height',rowH).attr('fill','transparent')
+        .on('pointermove',(ev,d)=>{
+          const [px,py]=d3.pointer(ev,rstage);
+          tip.innerHTML='<div class="owid-tip-h">'+d.cat+' ('+ryear+')</div>'
+            +'<div>Male: <b>'+fmtN(d.m)+'</b> · Female: <b>'+fmtN(d.f)+'</b></div>'
+            +'<div>Total: <b>'+fmtN(d.m+d.f)+'</b></div>'
+            +'<div style="font-size:11px;color:#767676;margin-top:2px">Click to map across India</div>';
+          tip.hidden=false;
+          tip.style.left=Math.max(4,Math.min(rstage.clientWidth-tip.offsetWidth-4,px+14))+'px';
+          tip.style.top=Math.max(4,py-16)+'px';
+        })
+        .on('pointerleave',()=>{tip.hidden=true;})
+        .on('click',(ev,d)=>{ rcat=d.cat; rmode='map'; renderRUAll(); });
+    }
+
+    function aggRUByPlace(yr){
+      const sub = RROWS.filter(r=>+r.year===yr && r.place!=='All India' && (rcat==='__ALL__' || r.road_user===rcat));
+      const grp = d3.group(sub, r=>r.place);
+      return [...grp.entries()].map(([pl, rs])=>({
+        place: pl,
+        norm: normMapName(pl),
+        val: d3.sum(rs, r=>+r[rsex]||0)
+      }));
+    }
+
+    function renderRUMap(){
+      rstage.replaceChildren();
+      if(!window.INDIA_MAP){ rstage.textContent='Map geometry not loaded.'; return; }
+      const curRows = aggRUByPlace(ryear);
+      const prevRows = aggRUByPlace(ryear-1);
+      const byPlace = new Map(curRows.map(r=>[r.norm, r.val]));
+      const prevPlace = new Map(prevRows.map(r=>[r.norm, r.val]));
+      const catLabel = rcat==='__ALL__' ? 'All road users' : shortRU(rcat);
+
+      const allVals = [2019,2020,2021,2022,2023,2024,2025].flatMap(y=>aggRUByPlace(y).map(r=>r.val)).filter(Number.isFinite);
+      const maxAll = d3.max(allVals) || 100;
+      const step = maxAll / 6;
+      const bins = [1,2,3,4,5].map(k=>Math.max(1, Math.round(step*k/25)*25 || Math.round(step*k)));
+      const scale = d3.scaleThreshold().domain(bins).range(MAP_COLORS);
+
+      const grid = document.createElement('div'); grid.className='owid-mapgrid';
+      const mapCol = document.createElement('div'); mapCol.className='owid-mapcol';
+      const sideCol = document.createElement('div'); sideCol.className='owid-top10';
+      grid.appendChild(mapCol); grid.appendChild(sideCol);
+      rstage.appendChild(grid);
+
+      const W = Math.max(280, mapCol.clientWidth||500), H = 380;
+      const svg = d3.select(mapCol).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).attr('viewBox','0 0 '+INDIA_MAP.w+' '+INDIA_MAP.h).style('display','block').style('margin','0 auto').style('max-width','100%').style('cursor','grab');
+      const defs = svg.append('defs');
+      const pat = defs.append('pattern').attr('id','noDataPatR').attr('patternUnits','userSpaceOnUse').attr('width',6).attr('height',6).attr('patternTransform','rotate(-45 3 3)');
+      pat.append('path').attr('d','M -1,3 l 8,0').attr('stroke','#bbb').attr('stroke-width',1.2);
+      const g = svg.append('g');
+      const zoom = d3.zoom().scaleExtent([1,6]).on('zoom',ev=>g.attr('transform',ev.transform));
+      svg.call(zoom);
+
+      const tip = document.createElement('div'); tip.className='owid-tip'; tip.hidden=true; mapCol.appendChild(tip);
+      const paths = g.selectAll('path').data(INDIA_MAP.states).join('path')
+        .attr('d',d=>d.d)
+        .attr('fill',d=>{const v=byPlace.get(d.name);return Number.isFinite(v)?scale(v):'url(#noDataPatR)';})
+        .attr('stroke','#555').attr('stroke-width',1.1).style('cursor','pointer')
+        .on('pointermove',function(ev,d){
+          d3.select(this).attr('stroke','#000').attr('stroke-width',2.2).raise();
+          const [px,py]=d3.pointer(ev,mapCol);
+          const v=byPlace.get(d.name);
+          tip.innerHTML='<div class="owid-tip-h">'+d.name+' ('+ryear+')</div>'
+            +'<div style="font-size:15px;font-weight:700">'+fmtN(v)+'</div>'
+            +'<div style="font-size:11px;color:#767676">'+catLabel+' ('+rsex+')</div>';
+          tip.hidden=false;
+          tip.style.left=Math.max(4,Math.min(mapCol.clientWidth-tip.offsetWidth-4,px+14))+'px';
+          tip.style.top=Math.max(4,py-16)+'px';
+        })
+        .on('pointerleave',function(){d3.select(this).attr('stroke','#555').attr('stroke-width',1.1);tip.hidden=true;});
+
+      const top10 = curRows.filter(d=>Number.isFinite(d.val)).sort((a,b)=>b.val-a.val).slice(0,10);
+      const maxV = top10[0] ? top10[0].val : 1;
+      sideCol.innerHTML = '<h3>Top 10 States ('+ryear+')</h3><p class="owid-top10-sub">'+catLabel+(ryear>2019?' · vs '+(ryear-1):'')+'</p>';
+      top10.forEach((it,idx)=>{
+        const pv = prevPlace.get(it.norm);
+        const chg = (Number.isFinite(pv)&&pv>0) ? (it.val-pv)/pv*100 : NaN;
+        const chgHtml = Number.isFinite(chg) ? '<span class="owid-tchg" style="color:'+(chg<0?'#1a7f4b':chg>0?'#ce261e':'#767676')+'">'+(chg>0?'+':'')+chg.toFixed(1)+'%</span>' : '';
+        const row = document.createElement('div'); row.className='owid-trow';
+        row.innerHTML = '<span class="owid-trank">'+(idx+1)+'</span><span class="owid-tname" title="'+it.place+'">'+it.place+'</span><span class="owid-tval">'+fmtN(it.val)+chgHtml+'</span><span class="owid-tbar"><i style="width:'+Math.max(4,it.val/maxV*100).toFixed(1)+'%"></i></span>';
+        row.onpointerenter = () => { paths.attr('stroke',d=>d.name===it.norm?'#000':'#555').attr('stroke-width',d=>d.name===it.norm?2.8:1.1); paths.filter(d=>d.name===it.norm).raise(); };
+        row.onpointerleave = () => paths.attr('stroke','#555').attr('stroke-width',1.1);
+        sideCol.appendChild(row);
+      });
+
+      const leg = document.createElement('div'); leg.className='owid-legend';
+      MAP_COLORS.forEach((c,i)=>{
+        const span=document.createElement('span'); span.style.display='inline-flex'; span.style.alignItems='center'; span.style.gap='4px'; span.style.marginRight='8px';
+        const sw=document.createElement('i'); sw.className='owid-sw'; sw.style.background=c; span.appendChild(sw);
+        const lo=i===0?0:bins[i-1];
+        span.appendChild(document.createTextNode(i<bins.length?(d3.format(',.0f')(lo)+'–'+d3.format(',.0f')(bins[i])):(d3.format(',.0f')(lo)+'+')));
+        leg.appendChild(span);
+      });
+      mapCol.appendChild(leg);
+    }
+
+    function renderRUTrend(){
+      rstage.replaceChildren();
+      const yrs = [2019,2020,2021,2022,2023,2024,2025];
+      const topCats = RROWS.filter(r=>+r.year===ryear && r.place===rplace)
+        .map(r=>({cat:r.road_user, v:+r[rsex]})).filter(d=>Number.isFinite(d.v))
+        .sort((a,b)=>b.v-a.v).slice(0,6).map(d=>d.cat);
+      const series = topCats.map((cat,i)=>{
+        const byY = new Map(RROWS.filter(r=>r.place===rplace && r.road_user===cat).map(r=>[+r.year, +r[rsex]]));
+        return {name:shortRU(cat), color:PAL[i%PAL.length], pts:yrs.map(y=>({y, v:byY.get(y)})).filter(p=>Number.isFinite(p.v))};
+      });
+      const W = Math.max(320, rstage.clientWidth||880), H = 360, m = {l:54, r:165, t:18, b:28};
+      const ymax = d3.max(series, s=>d3.max(s.pts, p=>p.v)) || 1;
+      const x = d3.scaleLinear().domain([2019,2025]).range([m.l, W-m.r]);
+      const y = d3.scaleLinear().domain([0, ymax*1.08]).nice().range([H-m.b, m.t]);
+      const svg = d3.select(rstage).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).style('display','block').style('max-width','100%');
+      svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('stroke','#e9e9e9').attr('stroke-dasharray','2 2');
+      svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x',m.l-8).attr('y',d=>y(d)).attr('dy','0.35em').attr('text-anchor','end').attr('fill','#666').style('font-size','12px').text(d=>fmtShort(d));
+      svg.append('g').selectAll('text').data(yrs).join('text').attr('x',d=>x(d)).attr('y',H-6).attr('text-anchor','middle').attr('fill','#666').style('font-size','12px').text(d=>d);
+      svg.append('line').attr('x1',x(ryear)).attr('x2',x(ryear)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#bbb').attr('stroke-dasharray','4 3');
+      const line = d3.line().x(d=>x(d.y)).y(d=>y(d.v));
+      const lbs = [];
+      series.forEach(s=>{
+        svg.append('path').datum(s.pts).attr('fill','none').attr('stroke',s.color).attr('stroke-width',2.2).attr('d',line);
+        svg.selectAll(null).data(s.pts).join('circle').attr('cx',d=>x(d.y)).attr('cy',d=>y(d.v)).attr('r',d=>d.y===ryear?4.5:2.5).attr('fill',s.color).attr('stroke','#fff').attr('stroke-width',1);
+        const last=s.pts[s.pts.length-1]; if(last) lbs.push({name:s.name, color:s.color, y0:y(last.v), v:last.v});
+      });
+      lbs.sort((a,b)=>a.y0-b.y0);
+      for(let i=1;i<lbs.length;i++) if(lbs[i].y0-lbs[i-1].y0<15) lbs[i].y0=lbs[i-1].y0+15;
+      lbs.forEach(lb=>{
+        svg.append('text').attr('x',W-m.r+8).attr('y',lb.y0).attr('dy','0.35em').attr('fill',lb.color).style('font-size','12px').style('font-weight','600')
+          .text((lb.name.length>20?lb.name.slice(0,19)+'…':lb.name)+' ('+fmtN(lb.v)+')');
+      });
+    }
+
+    function renderRUTable(){
+      rstage.replaceChildren();
+      const cur = RROWS.filter(r=>+r.year===ryear && r.place===rplace);
+      const base = new Map(RROWS.filter(r=>+r.year===2019 && r.place===rplace).map(r=>[r.road_user, +r[rsex]]));
+      const data = cur.map(r=>{
+        const v=+r[rsex], b=base.get(r.road_user);
+        const chg=(Number.isFinite(v)&&Number.isFinite(b)&&b>0)?(v-b)/b*100:NaN;
+        return {cat:shortRU(r.road_user), val:v, b2019:b, chg};
+      }).sort((a,b)=>{
+        if(rsortCol==='cat') return rsortDir*a.cat.localeCompare(b.cat);
+        return rsortDir*((Number.isFinite(a[rsortCol])?a[rsortCol]:-1e12)-(Number.isFinite(b[rsortCol])?b[rsortCol]:-1e12));
+      });
+      const wrap=document.createElement('div'); wrap.className='owid-tblwrap';
+      const tbl=document.createElement('table'); tbl.className='owid-tbl';
+      tbl.innerHTML='<thead><tr><th data-c="cat">Road-user type</th><th data-c="val">'+ryear+'</th><th data-c="b2019">2019</th><th data-c="chg">Change since 2019</th></tr></thead><tbody></tbody>';
+      tbl.querySelectorAll('th').forEach(th=>th.onclick=()=>{const c=th.getAttribute('data-c');if(rsortCol===c)rsortDir=-rsortDir;else{rsortCol=c;rsortDir=c==='cat'?1:-1;}renderRUTable();});
+      const tb=tbl.querySelector('tbody');
+      data.forEach(d=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td>'+d.cat+'</td><td>'+fmtN(d.val)+'</td><td>'+fmtN(d.b2019)+'</td><td style="color:'+(d.chg<0?'#1a7f4b':d.chg>0?'#ce261e':'inherit')+'">'+(Number.isFinite(d.chg)?(d.chg>0?'+':'')+d.chg.toFixed(1)+'%':'—')+'</td>';
+        tb.appendChild(tr);
+      });
+      wrap.appendChild(tbl); rstage.appendChild(wrap);
+    }
+
+    function renderRUAll(){
+      renderRUHeader();
+      document.querySelectorAll('#r-tabs .owid-tab').forEach(x=>x.classList.toggle('on', x.getAttribute('data-rmode')===rmode));
+      if(rmode==='bars') renderRUBars();
+      else if(rmode==='map') renderRUMap();
+      else if(rmode==='trend') renderRUTrend();
+      else renderRUTable();
+    }
+
+    document.getElementById('r-sex').onchange = e => { rsex=e.target.value; renderRUAll(); };
+    rPlaceSel.onchange = e => { rplace=e.target.value; renderRUAll(); };
+    rCatSel.onchange = e => { rcat=e.target.value; renderRUAll(); };
+    rslider.oninput = e => { ryear=+e.target.value; renderRUAll(); };
+    document.getElementById('r-play').onclick = () => {
+      const btn=document.getElementById('r-play');
+      if(rplay){clearInterval(rplay);rplay=null;btn.textContent='▶';return;}
+      if(ryear>=2025) ryear=2019;
+      btn.textContent='❚❚';
+      rplay=setInterval(()=>{ryear++;if(ryear>2025){clearInterval(rplay);rplay=null;btn.textContent='▶';ryear=2025;}renderRUAll();},550);
+    };
+    document.querySelectorAll('#r-tabs .owid-tab').forEach(b=>b.onclick=()=>{rmode=b.getAttribute('data-rmode');renderRUAll();});
+    document.getElementById('r-dl-svg').onclick = () => {
+      const svg=rstage.querySelector('svg'); if(!svg)return;
+      const blob=new Blob([svg.outerHTML],{type:'image/svg+xml'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='india-roadusers-'+rsex+'-'+ryear+'.svg'; a.click();
+    };
+    document.getElementById('r-dl-csv').onclick = () => {
+      const sub=RROWS.filter(r=>(rmode==='map'?(rcat==='__ALL__'||r.road_user===rcat):r.place===rplace));
+      const rows=[['year','place','road_user','male','female','total'],...sub.map(r=>[r.year,r.place,r.road_user,r.male,r.female,r.total])];
+      const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+      const blob=new Blob([csv],{type:'text/csv'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='india-roadusers.csv'; a.click();
+    };
+    window.addEventListener('resize', renderRUAll);
+    renderRUAll();
+  });
+
+  // ---------- Fourth Card: Road-User Type vs Traffic Violation (2019–2025)
+  Promise.all([d3.csv('data/factors.csv'), d3.csv('data/roadusers.csv')]).then(([fRaw, rRaw])=>{
+    const hasYr = fRaw.length && 'year' in fRaw[0];
+    if(!hasYr){ fRaw.forEach(r=>r.year='2022'); rRaw.forEach(r=>r.year='2022'); }
+    const VROWS = fRaw.filter(r=>(r.geography==='State/UT'||r.geography==='India') && r.factor==='Traffic violation');
+    const RROWS = rRaw;
+    let jmode = 'scatter', jviol = 'Over-Speeding', jru = 'Two Wheelers', jstate = '', jyear = hasYr?2025:2022;
+    if(!hasYr) document.getElementById('j-slider').closest('.owid-timeline').style.display='none';
+    let jplay = null, jsortCol = 'ruVal', jsortDir = -1;
+    const jstage = document.getElementById('j-stage');
+    const jslider = document.getElementById('j-slider');
+    const jyrLbl = document.getElementById('j-yr-lbl');
+
+    const viols = [...new Set(VROWS.map(r=>r.category))].sort();
+    const rus = [...new Set(RROWS.map(r=>r.road_user))].sort();
+    const stNames = [...new Set(RROWS.filter(r=>r.place!=='All India').map(r=>r.place))].sort();
+
+    const vSel = document.getElementById('j-viol');
+    viols.forEach(v=>vSel.appendChild(new Option(v,v)));
+    if(viols.includes(jviol)) vSel.value = jviol; else jviol = viols[0]||'';
+
+    const rSel = document.getElementById('j-ru');
+    rus.forEach(r=>rSel.appendChild(new Option(r,r)));
+    if(rus.includes(jru)) rSel.value = jru; else jru = rus[0]||'';
+
+    const sSel = document.getElementById('j-state');
+    sSel.appendChild(new Option('All India (no highlight)',''));
+    stNames.forEach(s=>sSel.appendChild(new Option(s,s)));
+
+    const fmtN = v => Number.isFinite(v) ? d3.format(',.0f')(v) : '—';
+    const shortRU = s => s.replace('Other Non-Motor vehicles (E-rickshaw)','E-rickshaw & NMV').replace('Cars, Taxis, Vans & LMV','Cars, taxis & LMV');
+
+    function jointRows(yr){
+      const byV = new Map(VROWS.filter(r=>+r.year===yr && r.place!=='All India' && r.category===jviol).map(r=>[r.place, +r.accidents]));
+      const byVK = new Map(VROWS.filter(r=>+r.year===yr && r.place!=='All India' && r.category===jviol).map(r=>[r.place, +r.killed]));
+      const byR = new Map(RROWS.filter(r=>+r.year===yr && r.place!=='All India' && r.road_user===jru).map(r=>[r.place, +r.total]));
+      const byRTot = new Map();
+      RROWS.filter(r=>+r.year===yr && r.place!=='All India').forEach(r=>byRTot.set(r.place, (byRTot.get(r.place)||0)+(+r.total||0)));
+      return stNames.map(st=>({
+        place: st,
+        vAcc: byV.get(st),
+        vKill: byVK.get(st),
+        ruVal: byR.get(st),
+        totKill: byRTot.get(st)||0
+      })).filter(d=>Number.isFinite(d.vAcc) && Number.isFinite(d.ruVal));
+    }
+
+    function renderJHeader(){
+      document.getElementById('j-title').textContent = shortRU(jru) + ' killed vs. ' + jviol;
+      document.getElementById('j-yr').textContent = jyear;
+      jyrLbl.textContent = jyear;
+      jslider.value = jyear;
+    }
+
+    function renderJScatter(){
+      jstage.replaceChildren();
+      const data = jointRows(jyear);
+      if(!data.length){ jstage.innerHTML='<p style="color:#767676;padding:24px 0">No matching State data for this year.</p>'; return; }
+      const W = Math.max(320, jstage.clientWidth||880), H = 370, m = {l:64, r:24, t:20, b:44};
+      const x = d3.scaleLinear().domain([0, (d3.max(data,d=>d.vAcc)||1)*1.08]).nice().range([m.l, W-m.r]);
+      const y = d3.scaleLinear().domain([0, (d3.max(data,d=>d.ruVal)||1)*1.08]).nice().range([H-m.b, m.t]);
+      const rScale = d3.scaleSqrt().domain([0, d3.max(data,d=>d.totKill)||1]).range([4, 20]);
+
+      const svg = d3.select(jstage).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).style('display','block').style('max-width','100%');
+      svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('stroke','#eee');
+      svg.append('g').selectAll('line').data(x.ticks(5)).join('line').attr('x1',d=>x(d)).attr('x2',d=>x(d)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#eee');
+      svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x',m.l-8).attr('y',d=>y(d)).attr('dy','0.35em').attr('text-anchor','end').attr('fill','#666').style('font-size','12px').text(d=>fmtShort(d));
+      svg.append('g').selectAll('text').data(x.ticks(5)).join('text').attr('x',d=>x(d)).attr('y',H-m.b+16).attr('text-anchor','middle').attr('fill','#666').style('font-size','12px').text(d=>fmtShort(d));
+      svg.append('text').attr('x',(W+m.l-m.r)/2).attr('y',H-4).attr('text-anchor','middle').attr('fill','#444').style('font-size','12px').style('font-weight','600').text(jviol + ' accidents (' + jyear + ')');
+      svg.append('text').attr('transform','rotate(-90)').attr('x',-(H/2)).attr('y',15).attr('text-anchor','middle').attr('fill','#444').style('font-size','12px').style('font-weight','600').text(shortRU(jru) + ' killed (' + jyear + ')');
+
+      const tip = document.createElement('div'); tip.className='owid-tip'; tip.hidden=true; jstage.appendChild(tip);
+      svg.selectAll('circle').data(data).join('circle')
+        .attr('cx',d=>x(d.vAcc)).attr('cy',d=>y(d.ruVal)).attr('r',d=>rScale(d.totKill))
+        .attr('fill',d=>d.place===jstate?'#002147':'#ce261e')
+        .attr('fill-opacity',d=>jstate&&d.place!==jstate?0.25:0.72)
+        .attr('stroke',d=>d.place===jstate?'#000':'#fff').attr('stroke-width',d=>d.place===jstate?2:1.2)
+        .style('cursor','pointer')
+        .on('pointermove',(ev,d)=>{
+          const [px,py]=d3.pointer(ev,jstage);
+          tip.innerHTML='<div class="owid-tip-h">'+d.place+' ('+jyear+')</div>'
+            +'<div>'+jviol+' crashes: <b>'+fmtN(d.vAcc)+'</b></div>'
+            +'<div>'+shortRU(jru)+' killed: <b>'+fmtN(d.ruVal)+'</b></div>'
+            +'<div style="font-size:11px;color:#767676">Total road deaths: '+fmtN(d.totKill)+' · Click to inspect profile</div>';
+          tip.hidden=false;
+          tip.style.left=Math.max(4,Math.min(jstage.clientWidth-tip.offsetWidth-4,px+14))+'px';
+          tip.style.top=Math.max(4,py-16)+'px';
+        })
+        .on('pointerleave',()=>{tip.hidden=true;})
+        .on('click',(ev,d)=>{ jstate=d.place; sSel.value=jstate; jmode='side'; renderJAll(); });
+
+      // Label top 5 / highlighted state
+      const toLab = [...data].sort((a,b)=>(b.vAcc+b.ruVal)-(a.vAcc+a.ruVal)).slice(0,5);
+      if(jstate){ const hs=data.find(d=>d.place===jstate); if(hs && !toLab.includes(hs)) toLab.push(hs); }
+      svg.selectAll('text.qlab').data(toLab).join('text').attr('class','qlab')
+        .attr('x',d=>x(d.vAcc)+rScale(d.totKill)+4).attr('y',d=>y(d.ruVal)+3)
+        .style('font-size','11px').style('font-weight','600').attr('fill','#2d2e2d').style('pointer-events','none')
+        .text(d=>d.place);
+    }
+
+    function renderJSide(){
+      jstage.replaceChildren();
+      const target = jstate || 'All India';
+      const vList = VROWS.filter(r=>+r.year===jyear && r.place===target).map(r=>({k:r.category, v:+r.accidents})).filter(d=>Number.isFinite(d.v)).sort((a,b)=>b.v-a.v).slice(0,8);
+      const rList = RROWS.filter(r=>+r.year===jyear && r.place===target).map(r=>({k:shortRU(r.road_user), v:+r.total})).filter(d=>Number.isFinite(d.v)).sort((a,b)=>b.v-a.v);
+
+      const grid = document.createElement('div'); grid.className='owid-mapgrid'; grid.style.gridTemplateColumns='repeat(auto-fit,minmax(280px,1fr))';
+      const mkBox = (title, items, col) => {
+        const box = document.createElement('div'); box.className='owid-top10';
+        const maxV = items[0] ? items[0].v : 1;
+        box.innerHTML = '<h3>'+title+' ('+target+', '+jyear+')</h3><p class="owid-top10-sub">Top categories</p>';
+        items.forEach((it,i)=>{
+          const row = document.createElement('div'); row.className='owid-trow';
+          row.innerHTML = '<span class="owid-trank">'+(i+1)+'</span><span class="owid-tname" title="'+it.k+'">'+it.k+'</span><span class="owid-tval">'+fmtN(it.v)+'</span><span class="owid-tbar"><i style="background:'+col+';width:'+Math.max(4,it.v/maxV*100).toFixed(1)+'%"></i></span>';
+          box.appendChild(row);
+        });
+        return box;
+      };
+      grid.appendChild(mkBox('Accidents by Traffic Violation', vList, '#ce261e'));
+      grid.appendChild(mkBox('Persons Killed by Road-User Type', rList, '#002147'));
+      jstage.appendChild(grid);
+    }
+
+    function renderJTable(){
+      jstage.replaceChildren();
+      const data = jointRows(jyear).sort((a,b)=>{
+        if(jsortCol==='place') return jsortDir*a.place.localeCompare(b.place);
+        return jsortDir*((a[jsortCol]||0)-(b[jsortCol]||0));
+      });
+      const wrap=document.createElement('div'); wrap.className='owid-tblwrap';
+      const tbl=document.createElement('table'); tbl.className='owid-tbl';
+      tbl.innerHTML='<thead><tr><th data-c="place">State / UT</th><th data-c="vAcc">'+jviol+' crashes</th><th data-c="vKill">'+jviol+' killed</th><th data-c="ruVal">'+shortRU(jru)+' killed</th></tr></thead><tbody></tbody>';
+      tbl.querySelectorAll('th').forEach(th=>th.onclick=()=>{const c=th.getAttribute('data-c');if(jsortCol===c)jsortDir=-jsortDir;else{jsortCol=c;jsortDir=c==='place'?1:-1;}renderJTable();});
+      const tb=tbl.querySelector('tbody');
+      data.forEach(d=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td>'+d.place+'</td><td>'+fmtN(d.vAcc)+'</td><td>'+fmtN(d.vKill)+'</td><td>'+fmtN(d.ruVal)+'</td>';
+        tb.appendChild(tr);
+      });
+      wrap.appendChild(tbl); jstage.appendChild(wrap);
+    }
+
+    function renderJAll(){
+      renderJHeader();
+      document.querySelectorAll('#j-tabs .owid-tab').forEach(x=>x.classList.toggle('on', x.getAttribute('data-jmode')===jmode));
+      if(jmode==='scatter') renderJScatter();
+      else if(jmode==='side') renderJSide();
+      else renderJTable();
+    }
+
+    vSel.onchange = e => { jviol=e.target.value; renderJAll(); };
+    rSel.onchange = e => { jru=e.target.value; renderJAll(); };
+    sSel.onchange = e => { jstate=e.target.value; renderJAll(); };
+    jslider.oninput = e => { jyear=+e.target.value; renderJAll(); };
+    document.getElementById('j-play').onclick = () => {
+      const btn=document.getElementById('j-play');
+      if(jplay){clearInterval(jplay);jplay=null;btn.textContent='▶';return;}
+      if(jyear>=2025) jyear=2019;
+      btn.textContent='❚❚';
+      jplay=setInterval(()=>{jyear++;if(jyear>2025){clearInterval(jplay);jplay=null;btn.textContent='▶';jyear=2025;}renderJAll();},550);
+    };
+    document.querySelectorAll('#j-tabs .owid-tab').forEach(b=>b.onclick=()=>{jmode=b.getAttribute('data-jmode');renderJAll();});
+    document.getElementById('j-dl-svg').onclick = () => {
+      const svg=jstage.querySelector('svg'); if(!svg)return;
+      const blob=new Blob([svg.outerHTML],{type:'image/svg+xml'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='india-joint-'+jyear+'.svg'; a.click();
+    };
+    document.getElementById('j-dl-csv').onclick = () => {
+      const data=jointRows(jyear);
+      const rows=[['year','place','violation','violation_accidents','violation_killed','road_user','road_user_killed'],...data.map(d=>[jyear,d.place,jviol,d.vAcc,d.vKill,jru,d.ruVal])];
+      const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+      const blob=new Blob([csv],{type:'text/csv'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='india-roaduser-vs-violation-'+jyear+'.csv'; a.click();
+    };
+    window.addEventListener('resize', renderJAll);
+    renderJAll();
+  });
+
+  // ---------- Fifth Card: Victim Road-User x Impacting Vehicle Matrix (2019–2025)
+  d3.csv('data/roaduser_matrix.csv').then(MROWS=>{
+    const VICS = ['Two Wheelers','Pedestrians','Cars, Taxis, Vans & LMV','Bicycles','Trucks/Lorries'];
+    const IMPS = ['Trucks/Lorries','Cars, Taxis, Vans & LMV','Two Wheelers','Buses','Auto Rickshaws','E-rickshaw & NMV','Bicycles','Others'];
+    let mmode = 'matrix', mplace = 'All India', myear = 2025, mvic = 'Two Wheelers', mimp = 'Trucks/Lorries';
+    let mplay = null, msortCol = 'killed', msortDir = -1;
+    const mstage = document.getElementById('m-stage');
+    const mslider = document.getElementById('m-slider');
+    const myrLbl = document.getElementById('m-yr-lbl');
+
+    const places = [...new Set(MROWS.map(r=>r.place))].sort((a,b)=>a==='All India'?-1:b==='All India'?1:a.localeCompare(b));
+    const mPlaceSel = document.getElementById('m-place');
+    places.forEach(p=>mPlaceSel.appendChild(new Option(p,p)));
+    mPlaceSel.value = mplace;
+
+    const mVicSel = document.getElementById('m-vic'), mImpSel = document.getElementById('m-imp');
+    VICS.forEach(v=>mVicSel.appendChild(new Option(v,v))); mVicSel.value = mvic;
+    IMPS.forEach(i=>mImpSel.appendChild(new Option(i,i))); mImpSel.value = mimp;
+
+    const normMapName = p => (p==='D & N Haveli'||p==='D & N Haveli and Daman & Diu') ? 'Dadra & Nagar Haveli and Daman & Diu' : (p==='A & N Islands' ? 'Andaman & Nicobar Islands' : p);
+    const fmtN = v => Number.isFinite(v) ? d3.format(',.0f')(v) : '—';
+    const shortS = s => s.replace('Cars, Taxis, Vans & LMV','Cars / LMV').replace('E-rickshaw & NMV','E-rickshaw');
+
+    function renderMHeader(){
+      document.getElementById('m-title').textContent = mmode==='map'
+        ? (shortS(mvic) + ' killed by ' + shortS(mimp))
+        : 'Who hit whom: Victim road-user × Impacting vehicle';
+      document.getElementById('m-yr').textContent = myear;
+      document.getElementById('m-sub').textContent = mmode==='map'
+        ? 'State-wise fatalities where ' + mvic + ' were hit by ' + mimp + ' (' + myear + ').'
+        : 'Rows = Victim road-user, Columns = Impacting vehicle in ' + mplace + ' (' + myear + '). Click any cell to map it.';
+      myrLbl.textContent = myear;
+      mslider.value = myear;
+      document.getElementById('m-pair-wrap').style.display = mmode==='map' ? 'inline-flex' : 'none';
+    }
+
+    function renderMMatrix(){
+      mstage.replaceChildren();
+      const sub = MROWS.filter(r=>+r.year===myear && r.place===mplace);
+      const cellMap = new Map(sub.map(r=>[r.victim+'|'+r.impacting, +r.killed]));
+      const rowTotals = new Map(VICS.map(v=>[v, d3.sum(IMPS, i=>cellMap.get(v+'|'+i)||0)]));
+      const maxCell = d3.max(sub, r=>+r.killed) || 1;
+      const color = d3.scaleSequential(d3.interpolateReds).domain([0, maxCell]);
+
+      const W = Math.max(480, mstage.clientWidth||880), m = {l:135, r:16, t:64, b:20};
+      const cw = (W - m.l - m.r) / IMPS.length, ch = 52, H = m.t + VICS.length * ch + m.b;
+      const svg = d3.select(mstage).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).style('display','block').style('max-width','100%');
+      const tip = document.createElement('div'); tip.className='owid-tip'; tip.hidden=true; mstage.appendChild(tip);
+
+      // Column headers (Impacting)
+      svg.append('text').attr('x', m.l + (W-m.l-m.r)/2).attr('y', 16).attr('text-anchor','middle').style('font-size','11px').style('font-weight','700').attr('fill','#767676').text('IMPACTING VEHICLE →');
+      IMPS.forEach((imp, ci)=>{
+        const cx = m.l + ci*cw + cw/2;
+        const words = shortS(imp).split(' ');
+        const t = svg.append('text').attr('x', cx).attr('y', 36).attr('text-anchor','middle').style('font-size','11.5px').style('font-weight','600').attr('fill','#2d2e2d');
+        words.slice(0,2).forEach((w,wi)=>t.append('tspan').attr('x',cx).attr('dy',wi?'1.15em':0).text(w));
+      });
+
+      // Rows (Victim)
+      VICS.forEach((vic, ri)=>{
+        const ry = m.t + ri*ch;
+        svg.append('text').attr('x', m.l-10).attr('y', ry+ch/2).attr('dy','0.35em').attr('text-anchor','end').style('font-size','12px').style('font-weight','600').attr('fill','#2d2e2d').text(shortS(vic));
+        IMPS.forEach((imp, ci)=>{
+          const v = cellMap.get(vic+'|'+imp);
+          const cx = m.l + ci*cw;
+          const dark = Number.isFinite(v) && v > maxCell*0.55;
+          const g = svg.append('g').style('cursor','pointer');
+          g.append('rect').attr('x',cx+2).attr('y',ry+2).attr('width',cw-4).attr('height',ch-4).attr('rx',3)
+            .attr('fill', Number.isFinite(v)?color(v):'#f4f4f4').attr('stroke','#e5e5e5');
+          g.append('text').attr('x',cx+cw/2).attr('y',ry+ch/2).attr('dy','0.35em').attr('text-anchor','middle')
+            .style('font-size','12px').style('font-weight','600').attr('fill', dark?'#fff':'#2d2e2d')
+            .text(Number.isFinite(v)?fmtN(v):'—');
+          g.on('pointermove',ev=>{
+            const [px,py]=d3.pointer(ev,mstage);
+            const rtot = rowTotals.get(vic)||0;
+            tip.innerHTML='<div class="owid-tip-h">'+vic+' hit by '+imp+'</div>'
+              +'<div>Killed ('+myear+'): <b>'+fmtN(v)+'</b>'+(rtot&&Number.isFinite(v)?' ('+(v/rtot*100).toFixed(1)+'% of '+shortS(vic)+' deaths)':'')+'</div>'
+              +'<div style="font-size:11px;color:#767676;margin-top:2px">Click cell to view on India Map</div>';
+            tip.hidden=false;
+            tip.style.left=Math.max(4,Math.min(mstage.clientWidth-tip.offsetWidth-4,px+14))+'px';
+            tip.style.top=Math.max(4,py-16)+'px';
+          }).on('pointerleave',()=>{tip.hidden=true;})
+          .on('click',()=>{ mvic=vic; mimp=imp; mVicSel.value=vic; mImpSel.value=imp; mmode='map'; renderMAll(); });
+        });
+      });
+    }
+
+    function renderMMap(){
+      mstage.replaceChildren();
+      if(!window.INDIA_MAP){ mstage.textContent='Map geometry not loaded.'; return; }
+      const curRows = MROWS.filter(r=>+r.year===myear && r.place!=='All India' && r.victim===mvic && r.impacting===mimp);
+      const prevRows = MROWS.filter(r=>+r.year===(myear-1) && r.place!=='All India' && r.victim===mvic && r.impacting===mimp);
+      const byPlace = new Map(curRows.map(r=>[normMapName(r.place), +r.killed]));
+      const prevPlace = new Map(prevRows.map(r=>[normMapName(r.place), +r.killed]));
+
+      const allVals = MROWS.filter(r=>r.place!=='All India' && r.victim===mvic && r.impacting===mimp).map(r=>+r.killed).filter(Number.isFinite);
+      const maxAll = d3.max(allVals)||100, step = maxAll/6;
+      const bins = [1,2,3,4,5].map(k=>Math.max(1, Math.round(step*k/10)*10 || Math.round(step*k)));
+      const scale = d3.scaleThreshold().domain(bins).range(MAP_COLORS);
+
+      const grid = document.createElement('div'); grid.className='owid-mapgrid';
+      const mapCol = document.createElement('div'); mapCol.className='owid-mapcol';
+      const sideCol = document.createElement('div'); sideCol.className='owid-top10';
+      grid.appendChild(mapCol); grid.appendChild(sideCol);
+      mstage.appendChild(grid);
+
+      const W = Math.max(280, mapCol.clientWidth||500), H = 380;
+      const svg = d3.select(mapCol).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).attr('viewBox','0 0 '+INDIA_MAP.w+' '+INDIA_MAP.h).style('display','block').style('margin','0 auto').style('max-width','100%').style('cursor','grab');
+      const defs = svg.append('defs');
+      const pat = defs.append('pattern').attr('id','noDataPatM').attr('patternUnits','userSpaceOnUse').attr('width',6).attr('height',6).attr('patternTransform','rotate(-45 3 3)');
+      pat.append('path').attr('d','M -1,3 l 8,0').attr('stroke','#bbb').attr('stroke-width',1.2);
+      const g = svg.append('g');
+      const zoom = d3.zoom().scaleExtent([1,6]).on('zoom',ev=>g.attr('transform',ev.transform));
+      svg.call(zoom);
+
+      const tip = document.createElement('div'); tip.className='owid-tip'; tip.hidden=true; mapCol.appendChild(tip);
+      const paths = g.selectAll('path').data(INDIA_MAP.states).join('path')
+        .attr('d',d=>d.d)
+        .attr('fill',d=>{const v=byPlace.get(d.name);return Number.isFinite(v)?scale(v):'url(#noDataPatM)';})
+        .attr('stroke','#555').attr('stroke-width',1.1).style('cursor','pointer')
+        .on('pointermove',function(ev,d){
+          d3.select(this).attr('stroke','#000').attr('stroke-width',2.2).raise();
+          const [px,py]=d3.pointer(ev,mapCol);
+          const v=byPlace.get(d.name);
+          tip.innerHTML='<div class="owid-tip-h">'+d.name+' ('+myear+')</div><div style="font-size:15px;font-weight:700">'+fmtN(v)+'</div><div style="font-size:11px;color:#767676">'+shortS(mvic)+' hit by '+shortS(mimp)+'</div>';
+          tip.hidden=false;
+          tip.style.left=Math.max(4,Math.min(mapCol.clientWidth-tip.offsetWidth-4,px+14))+'px';
+          tip.style.top=Math.max(4,py-16)+'px';
+        })
+        .on('pointerleave',function(){d3.select(this).attr('stroke','#555').attr('stroke-width',1.1);tip.hidden=true;});
+
+      const top10 = curRows.map(r=>({name:r.place, norm:normMapName(r.place), val:+r.killed})).filter(d=>Number.isFinite(d.val)).sort((a,b)=>b.val-a.val).slice(0,10);
+      const maxV = top10[0]?top10[0].val:1;
+      sideCol.innerHTML = '<h3>Top 10 States ('+myear+')</h3><p class="owid-top10-sub">'+shortS(mvic)+' hit by '+shortS(mimp)+'</p>';
+      top10.forEach((it,idx)=>{
+        const pv = prevPlace.get(it.norm);
+        const chg = (Number.isFinite(pv)&&pv>0)?(it.val-pv)/pv*100:NaN;
+        const chgHtml = Number.isFinite(chg)?'<span class="owid-tchg" style="color:'+(chg<0?'#1a7f4b':chg>0?'#ce261e':'#767676')+'">'+(chg>0?'+':'')+chg.toFixed(1)+'%</span>':'';
+        const row = document.createElement('div'); row.className='owid-trow';
+        row.innerHTML = '<span class="owid-trank">'+(idx+1)+'</span><span class="owid-tname" title="'+it.name+'">'+it.name+'</span><span class="owid-tval">'+fmtN(it.val)+chgHtml+'</span><span class="owid-tbar"><i style="width:'+Math.max(4,it.val/maxV*100).toFixed(1)+'%"></i></span>';
+        row.onpointerenter = () => { paths.attr('stroke',d=>d.name===it.norm?'#000':'#555').attr('stroke-width',d=>d.name===it.norm?2.8:1.1); paths.filter(d=>d.name===it.norm).raise(); };
+        row.onpointerleave = () => paths.attr('stroke','#555').attr('stroke-width',1.1);
+        sideCol.appendChild(row);
+      });
+
+      const leg = document.createElement('div'); leg.className='owid-legend';
+      MAP_COLORS.forEach((c,i)=>{
+        const span=document.createElement('span'); span.style.display='inline-flex'; span.style.alignItems='center'; span.style.gap='4px'; span.style.marginRight='8px';
+        const sw=document.createElement('i'); sw.className='owid-sw'; sw.style.background=c; span.appendChild(sw);
+        const lo=i===0?0:bins[i-1];
+        span.appendChild(document.createTextNode(i<bins.length?(d3.format(',.0f')(lo)+'–'+d3.format(',.0f')(bins[i])):(d3.format(',.0f')(lo)+'+')));
+        leg.appendChild(span);
+      });
+      mapCol.appendChild(leg);
+    }
+
+    function renderMTable(){
+      mstage.replaceChildren();
+      const data = MROWS.filter(r=>+r.year===myear && r.place===mplace)
+        .map(r=>({victim:r.victim, impacting:r.impacting, killed:+r.killed}))
+        .sort((a,b)=>{
+          if(msortCol==='victim'||msortCol==='impacting') return msortDir*a[msortCol].localeCompare(b[msortCol]);
+          return msortDir*(a.killed-b.killed);
+        });
+      const wrap=document.createElement('div'); wrap.className='owid-tblwrap';
+      const tbl=document.createElement('table'); tbl.className='owid-tbl';
+      tbl.innerHTML='<thead><tr><th data-c="victim">Victim road-user</th><th data-c="impacting" style="text-align:left">Impacting vehicle</th><th data-c="killed">Killed ('+myear+')</th></tr></thead><tbody></tbody>';
+      tbl.querySelectorAll('th').forEach(th=>th.onclick=()=>{const c=th.getAttribute('data-c');if(msortCol===c)msortDir=-msortDir;else{msortCol=c;msortDir=c==='killed'?-1:1;}renderMTable();});
+      const tb=tbl.querySelector('tbody');
+      data.forEach(d=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td>'+d.victim+'</td><td style="text-align:left">'+d.impacting+'</td><td>'+fmtN(d.killed)+'</td>';
+        tb.appendChild(tr);
+      });
+      wrap.appendChild(tbl); mstage.appendChild(wrap);
+    }
+
+    function renderMAll(){
+      renderMHeader();
+      document.querySelectorAll('#m-tabs .owid-tab').forEach(x=>x.classList.toggle('on', x.getAttribute('data-mmode')===mmode));
+      if(mmode==='matrix') renderMMatrix();
+      else if(mmode==='map') renderMMap();
+      else renderMTable();
+    }
+
+    mPlaceSel.onchange = e => { mplace=e.target.value; renderMAll(); };
+    mVicSel.onchange = e => { mvic=e.target.value; renderMAll(); };
+    mImpSel.onchange = e => { mimp=e.target.value; renderMAll(); };
+    mslider.oninput = e => { myear=+e.target.value; renderMAll(); };
+    document.getElementById('m-play').onclick = () => {
+      const btn=document.getElementById('m-play');
+      if(mplay){clearInterval(mplay);mplay=null;btn.textContent='▶';return;}
+      if(myear>=2025) myear=2019;
+      btn.textContent='❚❚';
+      mplay=setInterval(()=>{myear++;if(myear>2025){clearInterval(mplay);mplay=null;btn.textContent='▶';myear=2025;}renderMAll();},550);
+    };
+    document.querySelectorAll('#m-tabs .owid-tab').forEach(b=>b.onclick=()=>{mmode=b.getAttribute('data-mmode');renderMAll();});
+    document.getElementById('m-dl-svg').onclick = () => {
+      const svg=mstage.querySelector('svg'); if(!svg)return;
+      const blob=new Blob([svg.outerHTML],{type:'image/svg+xml'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='india-roaduser-matrix-'+myear+'.svg'; a.click();
+    };
+    document.getElementById('m-dl-csv').onclick = () => {
+      const sub=MROWS.filter(r=>mmode==='map'?(r.victim===mvic&&r.impacting===mimp):r.place===mplace);
+      const rows=[['year','place','victim','impacting','killed'],...sub.map(r=>[r.year,r.place,r.victim,r.impacting,r.killed])];
+      const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+      const blob=new Blob([csv],{type:'text/csv'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='india-roaduser-matrix.csv'; a.click();
+    };
+    window.addEventListener('resize', renderMAll);
+    renderMAll();
+  });
+
+  // Topic switcher for Card 2 (Deep-Dive Explorer)
+  const TOPIC_QUESTIONS = {
+    'causes-card': 'Which traffic violations, road features, and conditions cause the most crashes and deaths across India?',
+    'roadusers-card': 'Which road users (two-wheelers, pedestrians, cars, trucks) suffer the most fatalities, and how does it split by sex?',
+    'matrix-card': 'In multi-vehicle collisions, which impacting vehicles are killing which road users (e.g., trucks hitting two-wheelers or pedestrians)?',
+    'joint-card': 'In which States do high traffic-violation crashes (like over-speeding) and specific road-user deaths peak together?',
+    'safety-card': 'How many deaths are preventable by wearing a helmet or seat belt, and which States have the largest compliance gap?',
+    'age-card': 'Which age groups and genders are most vulnerable among drivers, passengers, and pedestrians?',
+    'timing-card': 'Which months and 3-hour day/night windows are the deadliest on Indian roads?',
+    'climate-card': 'How do weather conditions—like fog, heavy rain, and hail—affect crash volume and fatality rates across Indian States?',
+    'cities-card': 'Which of India’s 50 million-plus cities have the highest crash volume vs. highest fatality rate?'
+  };
+  const TOPIC_IDS = Object.keys(TOPIC_QUESTIONS);
+  document.querySelectorAll('.owid-topic').forEach(btn=>btn.addEventListener('click',()=>{
+    const id = btn.getAttribute('data-topic');
+    document.querySelectorAll('.owid-topic').forEach(b=>b.classList.toggle('on', b===btn));
+    TOPIC_IDS.forEach(t=>{ const el=document.getElementById(t); if(el) el.hidden=(t!==id); });
+    const qt = document.getElementById('deep-q-text'); if(qt) qt.textContent = TOPIC_QUESTIONS[id] || '';
+    setTimeout(()=>window.dispatchEvent(new Event('resize')), 0);
+  }));
+
+  const normMap = p => (p==='D & N Haveli'||p==='D & N Haveli and Daman & Diu') ? 'Dadra & Nagar Haveli and Daman & Diu' : (p==='A & N Islands' ? 'Andaman & Nicobar Islands' : p);
+  const fmtInt = v => Number.isFinite(v) ? d3.format(',.0f')(v) : '—';
+  function dlSVG(el, fn){ const s=el.querySelector('svg'); if(!s)return; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([s.outerHTML],{type:'image/svg+xml'})); a.download=fn; a.click(); }
+  function dlCSV(rows, fn){ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=fn; a.click(); }
+  function drawSimpleMap(el, curMap, prevMap, yr, subLabel, bins, fmtFn){
+    el.replaceChildren(); if(!window.INDIA_MAP) return;
+    const scale = d3.scaleThreshold().domain(bins).range(MAP_COLORS);
+    const grid=document.createElement('div'); grid.className='owid-mapgrid';
+    const mapCol=document.createElement('div'); mapCol.className='owid-mapcol';
+    const sideCol=document.createElement('div'); sideCol.className='owid-top10';
+    grid.appendChild(mapCol); grid.appendChild(sideCol); el.appendChild(grid);
+    const W=Math.max(280,mapCol.clientWidth||500), H=380;
+    const svg=d3.select(mapCol).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).attr('viewBox','0 0 '+INDIA_MAP.w+' '+INDIA_MAP.h).style('display','block').style('margin','0 auto').style('max-width','100%').style('cursor','grab');
+    const g=svg.append('g'); svg.call(d3.zoom().scaleExtent([1,6]).on('zoom',ev=>g.attr('transform',ev.transform)));
+    const tip=document.createElement('div'); tip.className='owid-tip'; tip.hidden=true; mapCol.appendChild(tip);
+    const paths=g.selectAll('path').data(INDIA_MAP.states).join('path').attr('d',d=>d.d)
+      .attr('fill',d=>{const v=curMap.get(d.name);return Number.isFinite(v)?scale(v):'#eee';})
+      .attr('stroke','#555').attr('stroke-width',1.1).style('cursor','pointer')
+      .on('pointermove',function(ev,d){d3.select(this).attr('stroke','#000').attr('stroke-width',2.2).raise();const [px,py]=d3.pointer(ev,mapCol);tip.innerHTML='<div class="owid-tip-h">'+d.name+' ('+yr+')</div><div style="font-size:15px;font-weight:700">'+fmtFn(curMap.get(d.name))+'</div><div style="font-size:11px;color:#767676">'+subLabel+'</div>';tip.hidden=false;tip.style.left=Math.max(4,Math.min(mapCol.clientWidth-tip.offsetWidth-4,px+14))+'px';tip.style.top=Math.max(4,py-16)+'px';})
+      .on('pointerleave',function(){d3.select(this).attr('stroke','#555').attr('stroke-width',1.1);tip.hidden=true;});
+    const top10=[...curMap.entries()].filter(([,v])=>Number.isFinite(v)).map(([name,val])=>({name,val})).sort((a,b)=>b.val-a.val).slice(0,10);
+    const maxV=top10[0]?top10[0].val:1;
+    sideCol.innerHTML='<h3>Top 10 States ('+yr+')</h3><p class="owid-top10-sub">'+subLabel+'</p>';
+    top10.forEach((it,idx)=>{
+      const pv=prevMap?prevMap.get(it.name):NaN, chg=(Number.isFinite(pv)&&pv>0)?(it.val-pv)/pv*100:NaN;
+      const chgHtml=Number.isFinite(chg)?'<span class="owid-tchg" style="color:'+(chg<0?'#1a7f4b':chg>0?'#ce261e':'#767676')+'">'+(chg>0?'+':'')+chg.toFixed(1)+'%</span>':'';
+      const row=document.createElement('div'); row.className='owid-trow';
+      row.innerHTML='<span class="owid-trank">'+(idx+1)+'</span><span class="owid-tname">'+it.name+'</span><span class="owid-tval">'+fmtFn(it.val)+chgHtml+'</span><span class="owid-tbar"><i style="width:'+Math.max(4,it.val/maxV*100).toFixed(1)+'%"></i></span>';
+      row.onpointerenter=()=>{paths.attr('stroke',d=>d.name===it.name?'#000':'#555').attr('stroke-width',d=>d.name===it.name?2.8:1.1);paths.filter(d=>d.name===it.name).raise();};
+      row.onpointerleave=()=>paths.attr('stroke','#555').attr('stroke-width',1.1);
+      sideCol.appendChild(row);
+    });
+    const leg=document.createElement('div'); leg.className='owid-legend';
+    MAP_COLORS.forEach((c,i)=>{const s=document.createElement('span');s.style.cssText='display:inline-flex;align-items:center;gap:4px;margin-right:8px';const sw=document.createElement('i');sw.className='owid-sw';sw.style.background=c;s.appendChild(sw);const lo=i===0?0:bins[i-1];s.appendChild(document.createTextNode(i<bins.length?(fmtFn(lo)+'–'+fmtFn(bins[i])):(fmtFn(lo)+'+')));leg.appendChild(s);});
+    mapCol.appendChild(leg);
+  }
+
+  // ---------- Topic 5: Safety Gear (Helmet & Seat Belt)
+  d3.csv('data/safety.csv').then(SROWS=>{
+    const hasYr=SROWS.length&&'year' in SROWS[0];
+    if(!hasYr) SROWS.forEach(r=>r.year='2022');
+    let smode='map', sgear='No helmet', smeas='killed', splace='All India', syr=hasYr?2025:2022, splay=null;
+    if(!hasYr) document.getElementById('s-slider').closest('.owid-timeline').style.display='none';
+    const st=document.getElementById('s-stage'), sl=document.getElementById('s-slider');
+    const pls=[...new Set(SROWS.map(r=>r.place))].sort((a,b)=>a==='All India'?-1:b==='All India'?1:a.localeCompare(b));
+    const ps=document.getElementById('s-place'); pls.forEach(p=>ps.appendChild(new Option(p,p))); ps.value=splace;
+    function renderS(){
+      document.getElementById('s-title').textContent='Preventable '+smeas+': '+sgear;
+      document.getElementById('s-yr').textContent=syr; document.getElementById('s-yr-lbl').textContent=syr; sl.value=syr;
+      document.querySelectorAll('#s-tabs .owid-tab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-smode')===smode));
+      if(smode==='map'){
+        const agg=y=>{const m=new Map(); SROWS.filter(r=>+r.year===y&&r.place!=='All India'&&r.measure===sgear).forEach(r=>{const k=normMap(r.place);m.set(k,(m.get(k)||0)+(+r[smeas]||0));});return m;};
+        const cur=agg(syr), prev=agg(syr-1);
+        const mx=d3.max([...cur.values()])||500, step=mx/6;
+        const bins=[1,2,3,4,5].map(k=>Math.max(10,Math.round(step*k/25)*25));
+        drawSimpleMap(st, cur, prev, syr, sgear+' ('+smeas+')', bins, fmtInt);
+      } else if(smode==='bars'){
+        st.replaceChildren();
+        const rows=SROWS.filter(r=>+r.year===syr&&r.place===splace);
+        const cats=['No helmet','No seat belt'];
+        const vals=cats.map(c=>({c, drv:+(rows.find(r=>r.measure===c&&r.role==='Drivers')?.[smeas]||0), pas:+(rows.find(r=>r.measure===c&&r.role==='Passengers')?.[smeas]||0)}));
+        const W=Math.max(320,st.clientWidth||800), H=260, m={l:120,r:80,t:30,b:30};
+        const x=d3.scaleLinear().domain([0,d3.max(vals,d=>d.drv+d.pas)||1]).range([m.l,W-m.r]);
+        const svg=d3.select(st).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H);
+        svg.append('rect').attr('x',m.l).attr('y',6).attr('width',10).attr('height',10).attr('fill','#002147'); svg.append('text').attr('x',m.l+14).attr('y',15).style('font-size','12px').text('Drivers');
+        svg.append('rect').attr('x',m.l+75).attr('y',6).attr('width',10).attr('height',10).attr('fill','#ce261e'); svg.append('text').attr('x',m.l+89).attr('y',15).style('font-size','12px').text('Passengers');
+        vals.forEach((d,i)=>{
+          const y=m.t+i*70;
+          svg.append('text').attr('x',m.l-10).attr('y',y+20).attr('text-anchor','end').style('font-size','13px').style('font-weight','600').text(d.c);
+          svg.append('rect').attr('x',m.l).attr('y',y+6).attr('height',28).attr('width',Math.max(1,x(d.drv)-m.l)).attr('fill','#002147');
+          svg.append('rect').attr('x',x(d.drv)).attr('y',y+6).attr('height',28).attr('width',Math.max(1,x(d.drv+d.pas)-x(d.drv))).attr('fill','#ce261e');
+          svg.append('text').attr('x',x(d.drv+d.pas)+6).attr('y',y+24).style('font-size','12.5px').style('font-weight','600').text(fmtInt(d.drv+d.pas));
+        });
+      } else {
+        st.replaceChildren();
+        const wrap=document.createElement('div'); wrap.className='owid-tblwrap';
+        const tbl=document.createElement('table'); tbl.className='owid-tbl';
+        tbl.innerHTML='<thead><tr><th>Place</th><th>Gear</th><th>Role</th><th>Killed</th><th>Injured</th></tr></thead><tbody></tbody>';
+        const tb=tbl.querySelector('tbody');
+        SROWS.filter(r=>+r.year===syr&&r.measure===sgear).sort((a,b)=>(+b.killed||0)-(+a.killed||0)).slice(0,40).forEach(r=>{
+          const tr=document.createElement('tr'); tr.innerHTML='<td>'+r.place+'</td><td style="text-align:left">'+r.measure+'</td><td style="text-align:left">'+r.role+'</td><td>'+fmtInt(+r.killed)+'</td><td>'+fmtInt(+r.injured)+'</td>'; tb.appendChild(tr);
+        });
+        wrap.appendChild(tbl); st.appendChild(wrap);
+      }
+    }
+    document.getElementById('s-gear').onchange=e=>{sgear=e.target.value;renderS();};
+    document.getElementById('s-meas').onchange=e=>{smeas=e.target.value;renderS();};
+    ps.onchange=e=>{splace=e.target.value;renderS();};
+    sl.oninput=e=>{syr=+e.target.value;renderS();};
+    document.getElementById('s-play').onclick=()=>{const b=document.getElementById('s-play');if(splay){clearInterval(splay);splay=null;b.textContent='▶';return;}if(syr>=2025)syr=2019;b.textContent='❚❚';splay=setInterval(()=>{syr++;if(syr>2025){clearInterval(splay);splay=null;b.textContent='▶';syr=2025;}renderS();},550);};
+    document.querySelectorAll('#s-tabs .owid-tab').forEach(b=>b.onclick=()=>{smode=b.getAttribute('data-smode');renderS();});
+    document.getElementById('s-dl-svg').onclick=()=>dlSVG(st,'india-safety-'+syr+'.svg');
+    document.getElementById('s-dl-csv').onclick=()=>dlCSV([['year','place','measure','role','killed','injured'],...SROWS.filter(r=>+r.year===syr).map(r=>[r.year,r.place,r.measure,r.role,r.killed,r.injured])],'india-safety-'+syr+'.csv');
+    window.addEventListener('resize',renderS); renderS();
+  });
+
+  // ---------- Topic 6: Age & Gender Profile
+  d3.csv('data/victims.csv').then(VROWS=>{
+    const hasYr=VROWS.length&&'year' in VROWS[0];
+    if(!hasYr) VROWS.forEach(r=>r.year='2022');
+    const AGES=['Less than 18 years','18-25 Years','25-35 Years','35-45 Years','45-60 Years','60 and Above','Age not known'];
+    const ROLES=['Drivers','Passengers','Pedestrians'];
+    let amode='bars', arole='All road users', aplace='All India', aage='__ALL__', asex='__ALL__', ayr=hasYr?2025:2022, aplay=null;
+    if(!hasYr) document.getElementById('a-slider').closest('.owid-timeline').style.display='none';
+    const st=document.getElementById('a-stage'), sl=document.getElementById('a-slider');
+    const pls=[...new Set(VROWS.map(r=>r.place))].sort((a,b)=>a==='All India'?-1:b==='All India'?1:a.localeCompare(b));
+    const ps=document.getElementById('a-place'); pls.forEach(p=>ps.appendChild(new Option(p,p))); ps.value=aplace;
+    function renderA(){
+      const ageLab = aage==='__ALL__' ? 'All ages' : aage;
+      const sexLab = asex==='__ALL__' ? '' : (asex+' ');
+      document.getElementById('a-title').textContent = amode==='map'
+        ? (sexLab+'Persons killed — '+arole+' ('+ageLab+')')
+        : (amode==='matrix' ? 'Age group × Road-user role matrix' : 'Age & sex of persons killed ('+arole+')');
+      document.getElementById('a-yr').textContent=ayr; document.getElementById('a-yr-lbl').textContent=ayr; sl.value=ayr;
+      document.getElementById('a-role-wrap').style.display = amode==='matrix' ? 'none' : 'inline-block';
+      document.getElementById('a-place-wrap').style.display = amode==='map' ? 'none' : 'inline-block';
+      document.getElementById('a-age-wrap').style.display = amode==='map' ? 'inline-block' : 'none';
+      document.getElementById('a-sex-wrap').style.display = (amode==='map'||amode==='matrix') ? 'inline-block' : 'none';
+      document.querySelectorAll('#a-tabs .owid-tab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-amode')===amode));
+      if(amode==='map'){
+        const agg=y=>{
+          const m=new Map();
+          VROWS.filter(r=>+r.year===y&&r.place!=='All India'&&r.role===arole&&(aage==='__ALL__'||r.age===aage)&&(asex==='__ALL__'||r.sex===asex))
+            .forEach(r=>{const k=normMap(r.place);m.set(k,(m.get(k)||0)+(+r.killed||0));});
+          return m;
+        };
+        const cur=agg(ayr), prev=agg(ayr-1);
+        const allVals=[2019,2020,2021,2022,2023,2024,2025].flatMap(y=>[...agg(y).values()]).filter(Number.isFinite);
+        const mx=d3.max(allVals)||500, step=mx/6;
+        const bins=[1,2,3,4,5].map(k=>Math.max(10,Math.round(step*k/25)*25||Math.round(step*k)));
+        drawSimpleMap(st, cur, prev, ayr, arole+' · '+ageLab+(asex!=='__ALL__'?' ('+asex+')':''), bins, fmtInt);
+      } else if(amode==='matrix'){
+        st.replaceChildren();
+        const sub=VROWS.filter(r=>+r.year===ayr&&r.place===aplace&&ROLES.includes(r.role)&&(asex==='__ALL__'||r.sex===asex));
+        const cellMap=new Map();
+        sub.forEach(r=>{const k=r.age+'|'+r.role;cellMap.set(k,(cellMap.get(k)||0)+(+r.killed||0));});
+        const colTotals=new Map(ROLES.map(rl=>[rl, d3.sum(AGES, ag=>cellMap.get(ag+'|'+rl)||0)]));
+        const maxCell=d3.max([...cellMap.values()])||1;
+        const color=d3.scaleSequential(d3.interpolateReds).domain([0,maxCell]);
+        const W=Math.max(420,st.clientWidth||840), m={l:140,r:16,t:44,b:16}, cw=(W-m.l-m.r)/ROLES.length, ch=40, H=m.t+AGES.length*ch+m.b;
+        const svg=d3.select(st).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H).style('display','block').style('max-width','100%');
+        const tip=document.createElement('div'); tip.className='owid-tip'; tip.hidden=true; st.appendChild(tip);
+        ROLES.forEach((rl,ci)=>svg.append('text').attr('x',m.l+ci*cw+cw/2).attr('y',24).attr('text-anchor','middle').style('font-size','12.5px').style('font-weight','700').attr('fill','#2d2e2d').text(rl));
+        AGES.forEach((ag,ri)=>{
+          const ry=m.t+ri*ch;
+          svg.append('text').attr('x',m.l-10).attr('y',ry+ch/2).attr('dy','0.35em').attr('text-anchor','end').style('font-size','12px').style('font-weight','600').attr('fill','#2d2e2d').text(ag.replace(' years','').replace(' Years','').replace('Less than 18','Under 18'));
+          ROLES.forEach((rl,ci)=>{
+            const v=cellMap.get(ag+'|'+rl), cx=m.l+ci*cw, dark=Number.isFinite(v)&&v>maxCell*0.55;
+            const g=svg.append('g').style('cursor','pointer');
+            g.append('rect').attr('x',cx+2).attr('y',ry+2).attr('width',cw-4).attr('height',ch-4).attr('rx',3).attr('fill',Number.isFinite(v)?color(v):'#f4f4f4').attr('stroke','#e5e5e5');
+            g.append('text').attr('x',cx+cw/2).attr('y',ry+ch/2).attr('dy','0.35em').attr('text-anchor','middle').style('font-size','12px').style('font-weight','600').attr('fill',dark?'#fff':'#2d2e2d').text(Number.isFinite(v)?fmtInt(v):'—');
+            g.on('pointermove',ev=>{const [px,py]=d3.pointer(ev,st);const ctot=colTotals.get(rl)||0;tip.innerHTML='<div class="owid-tip-h">'+ag+' · '+rl+'</div><div>Killed ('+ayr+'): <b>'+fmtInt(v)+'</b>'+(ctot&&Number.isFinite(v)?' ('+(v/ctot*100).toFixed(1)+'% of '+rl+')':'')+'</div><div style="font-size:11px;color:#767676">Click cell to map across India</div>';tip.hidden=false;tip.style.left=Math.max(4,Math.min(st.clientWidth-tip.offsetWidth-4,px+14))+'px';tip.style.top=Math.max(4,py-16)+'px';})
+            .on('pointerleave',()=>{tip.hidden=true;})
+            .on('click',()=>{arole=rl;aage=ag;document.getElementById('a-role').value=rl;document.getElementById('a-age').value=ag;amode='map';renderA();});
+          });
+        });
+      } else if(amode==='bars'){
+        st.replaceChildren();
+        const sub=VROWS.filter(r=>+r.year===ayr&&r.place===aplace&&r.role===arole);
+        const data=AGES.map(age=>({age:age.replace(' years','').replace(' Years','').replace('Less than 18','Under 18'), m:+(sub.find(r=>r.age===age&&r.sex==='Male')?.killed||0), f:+(sub.find(r=>r.age===age&&r.sex==='Female')?.killed||0)}));
+        const W=Math.max(320,st.clientWidth||840), H=320, m={l:54,r:20,t:28,b:44};
+        const x0=d3.scaleBand().domain(data.map(d=>d.age)).range([m.l,W-m.r]).padding(0.22);
+        const y=d3.scaleLinear().domain([0,(d3.max(data,d=>Math.max(d.m,d.f))||1)*1.1]).nice().range([H-m.b,m.t]);
+        const svg=d3.select(st).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H);
+        svg.append('rect').attr('x',m.l).attr('y',6).attr('width',10).attr('height',10).attr('fill','#002147'); svg.append('text').attr('x',m.l+14).attr('y',15).style('font-size','12px').text('Male');
+        svg.append('rect').attr('x',m.l+60).attr('y',6).attr('width',10).attr('height',10).attr('fill','#ce261e'); svg.append('text').attr('x',m.l+74).attr('y',15).style('font-size','12px').text('Female');
+        svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('stroke','#eee');
+        svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x',m.l-8).attr('y',d=>y(d)).attr('dy','0.35em').attr('text-anchor','end').style('font-size','11.5px').attr('fill','#666').text(d=>fmtShort(d));
+        data.forEach(d=>{
+          const bw=x0.bandwidth()/2-2;
+          svg.append('rect').attr('x',x0(d.age)).attr('y',y(d.m)).attr('width',bw).attr('height',H-m.b-y(d.m)).attr('fill','#002147');
+          svg.append('rect').attr('x',x0(d.age)+bw+3).attr('y',y(d.f)).attr('width',bw).attr('height',H-m.b-y(d.f)).attr('fill','#ce261e');
+          svg.append('text').attr('x',x0(d.age)+x0.bandwidth()/2).attr('y',H-m.b+16).attr('text-anchor','middle').style('font-size','11.5px').attr('fill','#444').text(d.age);
+        });
+      } else if(amode==='trend'){
+        st.replaceChildren();
+        const yrs=[2019,2020,2021,2022,2023,2024,2025];
+        const series=AGES.slice(0,6).map((age,i)=>({
+          name:age.replace(' years','').replace(' Years',''), color:PAL[i%PAL.length],
+          pts:yrs.map(yr=>{const rs=VROWS.filter(r=>+r.year===yr&&r.place===aplace&&r.role===arole&&r.age===age);return{y:yr,v:d3.sum(rs,r=>+r.killed||0)};})
+        }));
+        const W=Math.max(320,st.clientWidth||840), H=340, m={l:54,r:145,t:18,b:28};
+        const x=d3.scaleLinear().domain([2019,2025]).range([m.l,W-m.r]);
+        const y=d3.scaleLinear().domain([0,(d3.max(series,s=>d3.max(s.pts,p=>p.v))||1)*1.08]).nice().range([H-m.b,m.t]);
+        const svg=d3.select(st).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H);
+        svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('stroke','#eee');
+        svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x',m.l-8).attr('y',d=>y(d)).attr('dy','0.35em').attr('text-anchor','end').style('font-size','11.5px').attr('fill','#666').text(d=>fmtShort(d));
+        svg.append('g').selectAll('text').data(yrs).join('text').attr('x',d=>x(d)).attr('y',H-6).attr('text-anchor','middle').style('font-size','11.5px').attr('fill','#666').text(d=>d);
+        const line=d3.line().x(d=>x(d.y)).y(d=>y(d.v));
+        series.forEach(s=>{svg.append('path').datum(s.pts).attr('fill','none').attr('stroke',s.color).attr('stroke-width',2).attr('d',line);const last=s.pts[s.pts.length-1];svg.append('text').attr('x',W-m.r+6).attr('y',y(last.v)).attr('dy','0.35em').attr('fill',s.color).style('font-size','11.5px').style('font-weight','600').text(s.name+' ('+fmtInt(last.v)+')');});
+      } else {
+        st.replaceChildren();
+        const wrap=document.createElement('div');wrap.className='owid-tblwrap';
+        const tbl=document.createElement('table');tbl.className='owid-tbl';
+        tbl.innerHTML='<thead><tr><th>Age group</th><th>Sex</th><th>Killed ('+ayr+')</th></tr></thead><tbody></tbody>';
+        const tb=tbl.querySelector('tbody');
+        VROWS.filter(r=>+r.year===ayr&&r.place===aplace&&r.role===arole).sort((a,b)=>(+a.age_order)-(+b.age_order)).forEach(r=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+r.age+'</td><td style="text-align:left">'+r.sex+'</td><td>'+fmtInt(+r.killed)+'</td>';tb.appendChild(tr);});
+        wrap.appendChild(tbl);st.appendChild(wrap);
+      }
+    }
+    document.getElementById('a-role').onchange=e=>{arole=e.target.value;renderA();};
+    document.getElementById('a-age').onchange=e=>{aage=e.target.value;renderA();};
+    document.getElementById('a-sex').onchange=e=>{asex=e.target.value;renderA();};
+    ps.onchange=e=>{aplace=e.target.value;renderA();};
+    sl.oninput=e=>{ayr=+e.target.value;renderA();};
+    document.getElementById('a-play').onclick=()=>{const b=document.getElementById('a-play');if(aplay){clearInterval(aplay);aplay=null;b.textContent='▶';return;}if(ayr>=2025)ayr=2019;b.textContent='❚❚';aplay=setInterval(()=>{ayr++;if(ayr>2025){clearInterval(aplay);aplay=null;b.textContent='▶';ayr=2025;}renderA();},550);};
+    document.querySelectorAll('#a-tabs .owid-tab').forEach(b=>b.onclick=()=>{amode=b.getAttribute('data-amode');renderA();});
+    document.getElementById('a-dl-svg').onclick=()=>dlSVG(st,'india-age-sex-'+ayr+'.svg');
+    document.getElementById('a-dl-csv').onclick=()=>dlCSV([['year','place','role','age','sex','killed'],...VROWS.filter(r=>+r.year===ayr&&r.place===aplace).map(r=>[r.year,r.place,r.role,r.age,r.sex,r.killed])],'india-age-sex-'+ayr+'.csv');
+    window.addEventListener('resize',renderA); renderA();
+  });
+
+  // ---------- Topic 7: Peak Times (Month & Time of Day)
+  d3.csv('data/timing.csv').then(TROWS=>{
+    const hasYr=TROWS.length&&'year' in TROWS[0];
+    if(!hasYr) TROWS.forEach(r=>r.year='2022');
+    const MONTHS_12=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const TOD_8=['00-03hrs (Night)','03-06hrs (Night)','06-09hrs (Day)','09-12hrs (Day)','12-15hrs (Day)','15-18hrs (Day)','18-21hrs (Night)','21-24hrs (Night)'];
+    let tmode='month', tplace='All India', tyr=hasYr?2025:2022, tplay=null, tmplay=null, twin='May';
+    if(!hasYr) document.getElementById('t-slider').closest('.owid-timeline').style.display='none';
+    const st=document.getElementById('t-stage'), sl=document.getElementById('t-slider');
+    const msl=document.getElementById('t-mslider'), mLbl=document.getElementById('t-mon-lbl'), mBar=document.getElementById('t-mon-bar');
+    const mMin=document.getElementById('t-mmin'), mMax=document.getElementById('t-mmax');
+    const pls=[...new Set(TROWS.map(r=>r.place))].sort((a,b)=>a==='All India'?-1:b==='All India'?1:a.localeCompare(b));
+    const ps=document.getElementById('t-place'); pls.forEach(p=>ps.appendChild(new Option(p,p))); ps.value=tplace;
+    const wins=[...new Set(TROWS.map(r=>r.label))];
+    const ws=document.getElementById('t-win'); wins.forEach(w=>ws.appendChild(new Option(w,w)));
+    if(wins.includes(twin)) ws.value=twin; else twin=wins[0]||'';
+    function renderT(){
+      document.getElementById('t-title').textContent=tmode==='map'?('Road accidents — '+twin):'When crashes happen: Month & time of day';
+      document.getElementById('t-yr').textContent=tyr; document.getElementById('t-yr-lbl').textContent=tyr; sl.value=tyr;
+      document.getElementById('t-place-wrap').style.display=tmode==='map'?'none':'inline-block';
+      document.getElementById('t-win-wrap').style.display=tmode==='map'?'inline-block':'none';
+      const mi=MONTHS_12.indexOf(twin), ti=TOD_8.indexOf(twin);
+      const activeList = mi>=0 ? MONTHS_12 : (ti>=0 ? TOD_8 : null);
+      const activeIdx = mi>=0 ? mi : ti;
+      mBar.style.display=(tmode==='map'&&activeList)?'flex':'none';
+      if(activeList){
+        msl.min=0; msl.max=activeList.length-1; msl.value=activeIdx;
+        mMin.textContent=mi>=0?'Jan':'00–03h'; mMax.textContent=mi>=0?'Dec':'21–24h';
+        mLbl.textContent=twin;
+      }
+      document.querySelectorAll('#t-tabs .owid-tab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-tmode')===tmode));
+      if(tmode==='map'){
+        const byY=y=>new Map(TROWS.filter(r=>+r.year===y&&r.place!=='All India'&&r.label===twin&&Number.isFinite(+r.accidents)).map(r=>[normMap(r.place),+r.accidents]));
+        const cur=byY(tyr), prev=byY(tyr-1);
+        const kindFilter = mi>=0 ? 'Month' : (ti>=0 ? 'Time of day' : null);
+        const allVals=TROWS.filter(r=>r.place!=='All India'&&(kindFilter?r.kind===kindFilter:r.label===twin)).map(r=>+r.accidents).filter(Number.isFinite);
+        const mx=d3.max(allVals)||1000, step=mx/6;
+        const bins=[1,2,3,4,5].map(k=>Math.max(10,Math.round(step*k/25)*25));
+        drawSimpleMap(st, cur, prev, tyr, twin+' accidents', bins, fmtInt);
+      } else if(tmode==='month'){
+        st.replaceChildren();
+        const rows=TROWS.filter(r=>+r.year===tyr&&r.place===tplace&&r.kind==='Month').sort((a,b)=>(+a.order)-(+b.order));
+        const W=Math.max(320,st.clientWidth||840), H=320, m={l:54,r:24,t:24,b:34};
+        const x=d3.scalePoint().domain(rows.map(r=>r.label.slice(0,3))).range([m.l,W-m.r]);
+        const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>+r.accidents)||1)*1.1]).nice().range([H-m.b,m.t]);
+        const svg=d3.select(st).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H);
+        svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('stroke','#eee');
+        svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x',m.l-8).attr('y',d=>y(d)).attr('dy','0.35em').attr('text-anchor','end').style('font-size','11.5px').attr('fill','#666').text(d=>fmtShort(d));
+        svg.append('g').selectAll('text').data(rows).join('text').attr('x',r=>x(r.label.slice(0,3))).attr('y',H-10).attr('text-anchor','middle').style('font-size','11.5px').attr('fill','#444').text(r=>r.label.slice(0,3));
+        svg.append('path').datum(rows).attr('fill','none').attr('stroke','#002147').attr('stroke-width',2.2).attr('d',d3.line().x(r=>x(r.label.slice(0,3))).y(r=>y(+r.accidents)));
+        svg.append('path').datum(rows).attr('fill','none').attr('stroke','#ce261e').attr('stroke-width',2.2).attr('d',d3.line().x(r=>x(r.label.slice(0,3))).y(r=>y(+r.killed)));
+      } else if(tmode==='tod'){
+        st.replaceChildren();
+        const rows=TROWS.filter(r=>+r.year===tyr&&r.place===tplace&&r.kind==='Time of day').sort((a,b)=>(+a.order)-(+b.order));
+        const W=Math.max(320,st.clientWidth||840), H=320, m={l:54,r:20,t:24,b:44};
+        const x=d3.scaleBand().domain(rows.map(r=>r.label)).range([m.l,W-m.r]).padding(0.2);
+        const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>+r.accidents)||1)*1.1]).nice().range([H-m.b,m.t]);
+        const svg=d3.select(st).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H);
+        svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('stroke','#eee');
+        svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x',m.l-8).attr('y',d=>y(d)).attr('dy','0.35em').attr('text-anchor','end').style('font-size','11.5px').attr('fill','#666').text(d=>fmtShort(d));
+        rows.forEach(r=>{
+          const night=/Night/.test(r.label);
+          svg.append('rect').attr('x',x(r.label)).attr('y',y(+r.accidents)).attr('width',x.bandwidth()).attr('height',H-m.b-y(+r.accidents)).attr('fill',night?'#ce261e':'#002147').attr('rx',2);
+          svg.append('text').attr('x',x(r.label)+x.bandwidth()/2).attr('y',H-m.b+16).attr('text-anchor','middle').style('font-size','11px').attr('fill','#444').text(r.label.split(' ')[0]);
+        });
+      } else {
+        st.replaceChildren();
+        const wrap=document.createElement('div');wrap.className='owid-tblwrap';
+        const tbl=document.createElement('table');tbl.className='owid-tbl';
+        tbl.innerHTML='<thead><tr><th>Kind</th><th>Window</th><th>Accidents</th><th>Killed</th><th>Injured</th></tr></thead><tbody></tbody>';
+        const tb=tbl.querySelector('tbody');
+        TROWS.filter(r=>+r.year===tyr&&r.place===tplace).sort((a,b)=>a.kind.localeCompare(b.kind)||(+a.order)-(+b.order)).forEach(r=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+r.kind+'</td><td style="text-align:left">'+r.label+'</td><td>'+fmtInt(+r.accidents)+'</td><td>'+fmtInt(+r.killed)+'</td><td>'+fmtInt(+r.injured)+'</td>';tb.appendChild(tr);});
+        wrap.appendChild(tbl);st.appendChild(wrap);
+      }
+    }
+    ps.onchange=e=>{tplace=e.target.value;renderT();};
+    ws.onchange=e=>{twin=e.target.value;renderT();};
+    msl.oninput=e=>{const list=MONTHS_12.includes(twin)?MONTHS_12:TOD_8;twin=list[+e.target.value];ws.value=twin;renderT();};
+    document.getElementById('t-mplay').onclick=()=>{const b=document.getElementById('t-mplay');if(tmplay){clearInterval(tmplay);tmplay=null;b.textContent='▶';return;}const list=MONTHS_12.includes(twin)?MONTHS_12:TOD_8;let i=list.indexOf(twin);if(i<0||i>=list.length-1)i=0;twin=list[i];ws.value=twin;renderT();b.textContent='❚❚';tmplay=setInterval(()=>{i++;if(i>=list.length){clearInterval(tmplay);tmplay=null;b.textContent='▶';return;}twin=list[i];ws.value=twin;renderT();},600);};
+    sl.oninput=e=>{tyr=+e.target.value;renderT();};
+    document.getElementById('t-play').onclick=()=>{const b=document.getElementById('t-play');if(tplay){clearInterval(tplay);tplay=null;b.textContent='▶';return;}if(tyr>=2025)tyr=2019;b.textContent='❚❚';tplay=setInterval(()=>{tyr++;if(tyr>2025){clearInterval(tplay);tplay=null;b.textContent='▶';tyr=2025;}renderT();},550);};
+    document.querySelectorAll('#t-tabs .owid-tab').forEach(b=>b.onclick=()=>{tmode=b.getAttribute('data-tmode');renderT();});
+    document.getElementById('t-dl-svg').onclick=()=>dlSVG(st,'india-timing-'+tyr+'.svg');
+    document.getElementById('t-dl-csv').onclick=()=>dlCSV([['year','place','kind','label','accidents','killed','injured'],...TROWS.filter(r=>+r.year===tyr&&r.place===tplace).map(r=>[r.year,r.place,r.kind,r.label,r.accidents,r.killed,r.injured])],'india-timing-'+tyr+'.csv');
+    window.addEventListener('resize',renderT); renderT();
+  });
+
+  // ---------- Topic 10: 50 Million-Plus Cities (2019–2025)
+  d3.csv('data/cities.csv').then(CROWS=>{
+    const hasYr=CROWS.length&&'year' in CROWS[0];
+    if(!hasYr) CROWS.forEach(r=>r.year='2022');
+    let cimode='bars', cimet='killed', ciyr=hasYr?2025:2022, cicity='Delhi', ciplay=null;
+    if(!hasYr) document.getElementById('ci-slider').closest('.owid-timeline').style.display='none';
+    const st=document.getElementById('ci-stage'), sl=document.getElementById('ci-slider');
+    const cnames=[...new Set(CROWS.filter(r=>r.level==='City').map(r=>r.place))].sort();
+    const cs=document.getElementById('ci-city'); cnames.forEach(c=>cs.appendChild(new Option(c,c))); if(cnames.includes(cicity))cs.value=cicity;
+    function renderCI(){
+      document.getElementById('ci-yr').textContent=ciyr; document.getElementById('ci-yr-lbl').textContent=ciyr; sl.value=ciyr;
+      document.querySelectorAll('#ci-tabs .owid-tab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-cimode')===cimode));
+      if(cimode==='bars'){
+        st.replaceChildren();
+        const rows=CROWS.filter(r=>+r.year===ciyr&&r.level==='City'&&Number.isFinite(+r[cimet])).sort((a,b)=>(+b[cimet])-(+a[cimet])).slice(0,20);
+        const W=Math.max(320,st.clientWidth||840), rowH=24, m={l:140,r:70,t:10,b:10}, H=rows.length*rowH+m.t+m.b;
+        const x=d3.scaleLinear().domain([0,d3.max(rows,r=>+r[cimet])||1]).range([m.l,W-m.r]);
+        const svg=d3.select(st).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H);
+        rows.forEach((r,i)=>{
+          const y=m.t+i*rowH;
+          const g=svg.append('g').style('cursor','pointer').on('click',()=>{cicity=r.place;cs.value=cicity;cimode='trend';renderCI();});
+          g.append('text').attr('x',m.l-8).attr('y',y+rowH/2).attr('dy','0.35em').attr('text-anchor','end').style('font-size','12px').text(r.place);
+          g.append('rect').attr('x',m.l).attr('y',y+4).attr('height',rowH-8).attr('width',Math.max(2,x(+r[cimet])-m.l)).attr('fill','#ce261e').attr('rx',2);
+          g.append('text').attr('x',x(+r[cimet])+6).attr('y',y+rowH/2).attr('dy','0.35em').style('font-size','11.5px').style('font-weight','600').text(cimet==='severity'?(+r[cimet]).toFixed(1):fmtInt(+r[cimet]));
+        });
+      } else if(cimode==='trend'){
+        st.replaceChildren();
+        const rows=CROWS.filter(r=>r.place===cicity).sort((a,b)=>(+a.year)-(+b.year));
+        const W=Math.max(320,st.clientWidth||840), H=320, m={l:54,r:120,t:18,b:28};
+        const x=d3.scaleLinear().domain([2019,2025]).range([m.l,W-m.r]);
+        const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>Math.max(+r.accidents,+r.killed,+r.injured))||1)*1.08]).nice().range([H-m.b,m.t]);
+        const svg=d3.select(st).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H);
+        svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('stroke','#eee');
+        svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x',m.l-8).attr('y',d=>y(d)).attr('dy','0.35em').attr('text-anchor','end').style('font-size','11.5px').attr('fill','#666').text(d=>fmtShort(d));
+        svg.append('g').selectAll('text').data([2019,2020,2021,2022,2023,2024,2025]).join('text').attr('x',d=>x(d)).attr('y',H-6).attr('text-anchor','middle').style('font-size','11.5px').attr('fill','#666').text(d=>d);
+        [['Accidents','accidents','#002147'],['Injured','injured','#8c510a'],['Killed','killed','#ce261e']].forEach(([nm,k,c])=>{
+          svg.append('path').datum(rows).attr('fill','none').attr('stroke',c).attr('stroke-width',2.2).attr('d',d3.line().x(r=>x(+r.year)).y(r=>y(+r[k])));
+          const last=rows[rows.length-1]; if(last) svg.append('text').attr('x',W-m.r+6).attr('y',y(+last[k])).attr('dy','0.35em').attr('fill',c).style('font-size','12px').style('font-weight','600').text(nm+' ('+fmtInt(+last[k])+')');
+        });
+      } else {
+        st.replaceChildren();
+        const wrap=document.createElement('div');wrap.className='owid-tblwrap';
+        const tbl=document.createElement('table');tbl.className='owid-tbl';
+        tbl.innerHTML='<thead><tr><th>City</th><th>Accidents</th><th>Killed</th><th>Injured</th><th>Deaths / 100</th></tr></thead><tbody></tbody>';
+        const tb=tbl.querySelector('tbody');
+        CROWS.filter(r=>+r.year===ciyr&&r.level==='City').sort((a,b)=>(+b[cimet])-(+a[cimet])).forEach(r=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+r.place+'</td><td>'+fmtInt(+r.accidents)+'</td><td>'+fmtInt(+r.killed)+'</td><td>'+fmtInt(+r.injured)+'</td><td>'+(+r.severity).toFixed(1)+'</td>';tb.appendChild(tr);});
+        wrap.appendChild(tbl);st.appendChild(wrap);
+      }
+    }
+    document.getElementById('ci-metric').onchange=e=>{cimet=e.target.value;renderCI();};
+    cs.onchange=e=>{cicity=e.target.value;renderCI();};
+    sl.oninput=e=>{ciyr=+e.target.value;renderCI();};
+    document.getElementById('ci-play').onclick=()=>{const b=document.getElementById('ci-play');if(ciplay){clearInterval(ciplay);ciplay=null;b.textContent='▶';return;}if(ciyr>=2025)ciyr=2019;b.textContent='❚❚';ciplay=setInterval(()=>{ciyr++;if(ciyr>2025){clearInterval(ciplay);ciplay=null;b.textContent='▶';ciyr=2025;}renderCI();},550);};
+    document.querySelectorAll('#ci-tabs .owid-tab').forEach(b=>b.onclick=()=>{cimode=b.getAttribute('data-cimode');renderCI();});
+    document.getElementById('ci-dl-svg').onclick=()=>dlSVG(st,'india-cities-'+ciyr+'.svg');
+    document.getElementById('ci-dl-csv').onclick=()=>dlCSV([['year','city','accidents','killed','injured','severity'],...CROWS.filter(r=>+r.year===ciyr).map(r=>[r.year,r.place,r.accidents,r.killed,r.injured,r.severity])],'india-cities-'+ciyr+'.csv');
+    window.addEventListener('resize',renderCI); renderCI();
+  });
+
+  // ---------- Weather & Climate Card (2019–2025)
+  d3.csv('data/factors.csv').then(raw=>{
+    const hasYr=raw.length&&'year' in raw[0];
+    if(!hasYr) raw.forEach(r=>r.year='2022');
+    const WROWS = raw.filter(r=>(r.geography==='State/UT'||r.geography==='India') && r.factor==='Weather');
+    let wmode='map', wcond='__ADVERSE__', wmeas='accidents', wplace='All India', wyr=hasYr?2025:2022, wplay=null;
+    if(!hasYr) document.getElementById('w-slider').closest('.owid-timeline').style.display='none';
+    const st=document.getElementById('w-stage'), sl=document.getElementById('w-slider');
+    const pls=[...new Set(WROWS.map(r=>r.place))].sort((a,b)=>a==='All India'?-1:b==='All India'?1:a.localeCompare(b));
+    const ps=document.getElementById('w-place'); pls.forEach(p=>ps.appendChild(new Option(p,p))); ps.value=wplace;
+    const conds=[...new Set(WROWS.map(r=>r.category))].sort();
+    const cs=document.getElementById('w-cond');
+    cs.replaceChildren(new Option('Adverse weather (Rain + Fog + Hail)','__ADVERSE__'), ...conds.map(c=>new Option(c,c)));
+    cs.value=wcond;
+
+    const valOf = r => !r?NaN:(wmeas==='severity'?(+r.accidents?+r.killed/+r.accidents*100:NaN):+r[wmeas]);
+    const fmtW = v => !Number.isFinite(v)?'—':(wmeas==='severity'?v.toFixed(1):fmtInt(v));
+
+    function aggWeather(yr){
+      const adv = new Set(['Rainy','Foggy & Misty','Hail/Sleet']);
+      const sub = WROWS.filter(r=>+r.year===yr && r.place!=='All India' && (wcond==='__ADVERSE__' ? adv.has(r.category) : r.category===wcond));
+      const grp = d3.group(sub, r=>normMap(r.place));
+      const out = new Map();
+      grp.forEach((rs, k)=>{
+        const acc=d3.sum(rs,r=>+r.accidents||0), kill=d3.sum(rs,r=>+r.killed||0);
+        out.set(k, wmeas==='severity'?(acc?kill/acc*100:NaN):(wmeas==='killed'?kill:acc));
+      });
+      return out;
+    }
+
+    function renderW(){
+      const condLab = wcond==='__ADVERSE__' ? 'Adverse weather (Rain + Fog + Hail)' : wcond;
+      document.getElementById('w-title').textContent = (wmode==='map' ? condLab : 'Weather & climate impact') + ' — ' + (wmeas==='killed'?'Persons killed':wmeas==='severity'?'Fatality rate':'Road accidents');
+      document.getElementById('w-yr').textContent=wyr; document.getElementById('w-yr-lbl').textContent=wyr; sl.value=wyr;
+      document.getElementById('w-place-wrap').style.display = wmode==='map' ? 'none' : 'inline-block';
+      document.querySelectorAll('#w-tabs .owid-tab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-wmode')===wmode));
+
+      if(wmode==='map'){
+        const cur=aggWeather(wyr), prev=aggWeather(wyr-1);
+        const allVals=[2019,2020,2021,2022,2023,2024,2025].flatMap(y=>[...aggWeather(y).values()]).filter(Number.isFinite);
+        const mx=d3.max(allVals)||100, step=mx/6;
+        const bins=wmeas==='severity'?[20,30,40,50,65]:[1,2,3,4,5].map(k=>Math.max(10,Math.round(step*k/25)*25||Math.round(step*k)));
+        drawSimpleMap(st, cur, prev, wyr, condLab, bins, fmtW);
+      } else if(wmode==='bars'){
+        st.replaceChildren();
+        const rows=WROWS.filter(r=>+r.year===wyr&&r.place===wplace).map(r=>({cat:r.category,v:valOf(r)})).filter(d=>Number.isFinite(d.v)).sort((a,b)=>b.v-a.v);
+        const W=Math.max(320,st.clientWidth||840), rowH=32, m={l:140,r:80,t:14,b:14}, H=rows.length*rowH+m.t+m.b;
+        const x=d3.scaleLinear().domain([0,d3.max(rows,d=>d.v)||1]).range([m.l,W-m.r]);
+        const svg=d3.select(st).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H);
+        rows.forEach((d,i)=>{
+          const y=m.t+i*rowH;
+          svg.append('text').attr('x',m.l-8).attr('y',y+rowH/2).attr('dy','0.35em').attr('text-anchor','end').style('font-size','12.5px').text(d.cat);
+          svg.append('rect').attr('x',m.l).attr('y',y+6).attr('height',rowH-12).attr('width',Math.max(2,x(d.v)-m.l)).attr('fill','#ce261e').attr('rx',2);
+          svg.append('text').attr('x',x(d.v)+6).attr('y',y+rowH/2).attr('dy','0.35em').style('font-size','12px').style('font-weight','600').text(fmtW(d.v));
+        });
+      } else if(wmode==='trend'){
+        st.replaceChildren();
+        const yrs=[2019,2020,2021,2022,2023,2024,2025];
+        const cats=['Rainy','Foggy & Misty','Hail/Sleet','Others'];
+        const series=cats.map((c,i)=>({name:c,color:PAL[i%PAL.length],pts:yrs.map(y=>{const r=WROWS.find(x=>+x.year===y&&x.place===wplace&&x.category===c);return{y,v:valOf(r)};}).filter(p=>Number.isFinite(p.v))}));
+        const W=Math.max(320,st.clientWidth||840), H=340, m={l:54,r:145,t:18,b:28};
+        const x=d3.scaleLinear().domain([2019,2025]).range([m.l,W-m.r]);
+        const y=d3.scaleLinear().domain([0,(d3.max(series,s=>d3.max(s.pts,p=>p.v))||1)*1.1]).nice().range([H-m.b,m.t]);
+        const svg=d3.select(st).append('svg').attr('xmlns','http://www.w3.org/2000/svg').attr('width',W).attr('height',H);
+        svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('stroke','#eee');
+        svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x',m.l-8).attr('y',d=>y(d)).attr('dy','0.35em').attr('text-anchor','end').style('font-size','11.5px').attr('fill','#666').text(d=>wmeas==='severity'?d:fmtShort(d));
+        svg.append('g').selectAll('text').data(yrs).join('text').attr('x',d=>x(d)).attr('y',H-6).attr('text-anchor','middle').style('font-size','11.5px').attr('fill','#666').text(d=>d);
+        const line=d3.line().x(d=>x(d.y)).y(d=>y(d.v));
+        series.forEach(s=>{svg.append('path').datum(s.pts).attr('fill','none').attr('stroke',s.color).attr('stroke-width',2.2).attr('d',line);const last=s.pts[s.pts.length-1];if(last)svg.append('text').attr('x',W-m.r+6).attr('y',y(last.v)).attr('dy','0.35em').attr('fill',s.color).style('font-size','11.5px').style('font-weight','600').text(s.name+' ('+fmtW(last.v)+')');});
+      } else {
+        st.replaceChildren();
+        const wrap=document.createElement('div');wrap.className='owid-tblwrap';
+        const tbl=document.createElement('table');tbl.className='owid-tbl';
+        tbl.innerHTML='<thead><tr><th>Weather condition</th><th>Accidents</th><th>Killed</th><th>Deaths / 100</th></tr></thead><tbody></tbody>';
+        const tb=tbl.querySelector('tbody');
+        WROWS.filter(r=>+r.year===wyr&&r.place===wplace).sort((a,b)=>(+b.accidents)-(+a.accidents)).forEach(r=>{
+          const sev=+r.accidents?(+r.killed/+r.accidents*100):NaN;
+          const tr=document.createElement('tr');tr.innerHTML='<td>'+r.category+'</td><td>'+fmtInt(+r.accidents)+'</td><td>'+fmtInt(+r.killed)+'</td><td>'+(Number.isFinite(sev)?sev.toFixed(1):'—')+'</td>';tb.appendChild(tr);
+        });
+        wrap.appendChild(tbl);st.appendChild(wrap);
+      }
+    }
+    cs.onchange=e=>{wcond=e.target.value;renderW();};
+    document.getElementById('w-meas').onchange=e=>{wmeas=e.target.value;renderW();};
+    ps.onchange=e=>{wplace=e.target.value;renderW();};
+    sl.oninput=e=>{wyr=+e.target.value;renderW();};
+    document.getElementById('w-play').onclick=()=>{const b=document.getElementById('w-play');if(wplay){clearInterval(wplay);wplay=null;b.textContent='▶';return;}if(wyr>=2025)wyr=2019;b.textContent='❚❚';wplay=setInterval(()=>{wyr++;if(wyr>2025){clearInterval(wplay);wplay=null;b.textContent='▶';wyr=2025;}renderW();},550);};
+    document.querySelectorAll('#w-tabs .owid-tab').forEach(b=>b.onclick=()=>{wmode=b.getAttribute('data-wmode');renderW();});
+    document.getElementById('w-dl-svg').onclick=()=>dlSVG(st,'india-climate-'+wyr+'.svg');
+    document.getElementById('w-dl-csv').onclick=()=>dlCSV([['year','place','weather','accidents','killed'],...WROWS.filter(r=>+r.year===wyr).map(r=>[r.year,r.place,r.category,r.accidents,r.killed])],'india-climate-'+wyr+'.csv');
+    window.addEventListener('resize',renderW); renderW();
+  });
+})();
+</script>
+</body>
+</html>
